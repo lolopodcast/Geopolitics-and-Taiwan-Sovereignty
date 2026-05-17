@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>地緣政經趨勢演變下的中華民國臺灣主權獨立 · TSO</title>
+<meta name="description" content="Geopolitical Evolution and ROC-Taiwan Sovereignty — Bilingual Civic Education Resource" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'Noto Serif TC', 'sans-serif'],
+          serif: ['Merriweather', 'Noto Serif TC', 'serif'],
+          zh: ['Noto Serif TC', 'serif']
+        }
+      }
+    }
+  };
+</script>
+<style>
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+  .animate-fade-in { animation: fadeInUp 0.5s ease-out forwards; }
+  .perspective { perspective: 1000px; }
+  .transform-style-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .rotate-y-180 { transform: rotateY(180deg); }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+  .dark ::-webkit-scrollbar-thumb { background: #475569; }
+  header, footer, button, [role="button"], .ui-decoration { -webkit-user-select: none; user-select: none; }
+  input, textarea, select { -webkit-user-select: text; user-select: text; }
+  .selection-styled { user-select: text; -webkit-user-select: text; }
+  body { overflow-x: hidden; }
+  @media print {
+    header, footer, .no-print { display: none !important; }
+    main { padding-top: 0 !important; }
+  }
+</style>
+</head>
+<body class="font-sans selection-styled">
+<div id="root"></div>
+
+<script>
+(function () {
+  const ALLOWED = ['lolopodcast.github.io', 'localhost', '127.0.0.1', 'github.io'];
+  const REDIRECT = 'https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo';
+  const host = location.hostname;
+  const isAllowed = ALLOWED.some(d => host === d || host.endsWith('.' + d)) || host === '' || host === 'file';
+  if (!isAllowed && location.protocol !== 'file:') {
+    document.body.innerHTML = '<div style="text-align:center;padding:60px;font-family:sans-serif"><h1>Access Denied</h1><p>This resource is not authorised on this domain.</p></div>';
+    setTimeout(() => { location.href = REDIRECT; }, 3000);
+    return;
+  }
+  if (window.self !== window.top) {
+    try { window.top.location.href = window.self.location.href; }
+    catch (e) { document.body.innerHTML = '<div style="text-align:center;padding:60px"><h1>Frame Blocked</h1><p>This content cannot be embedded.</p></div>'; }
+  }
+})();
+
+const COPYRIGHT_MSG = 'Intellectual Property of Prof. Shihmin Lo · For Educational Use Only';
+let _toastTimer = null;
+function showCopyrightToast() {
+  let t = document.getElementById('__copy_toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = '__copy_toast';
+    t.style.cssText = 'position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#004030;color:#D8C3A5;padding:12px 20px;border-radius:8px;font-family:Inter,sans-serif;font-size:13px;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .25s;letter-spacing:.5px;';
+    t.textContent = COPYRIGHT_MSG;
+    document.body.appendChild(t);
+  }
+  t.style.opacity = '1';
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 2000);
+}
+
+document.addEventListener('contextmenu', e => {
+  const selection = (window.getSelection() || '').toString().trim();
+  const isImage = e.target.tagName === 'IMG' || (e.target.closest && e.target.closest('svg'));
+  if (selection.length > 0) return true;
+  if (isImage) { e.preventDefault(); showCopyrightToast(); return; }
+  e.preventDefault();
+  showCopyrightToast();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'F12') { e.preventDefault(); showCopyrightToast(); return; }
+  if (e.ctrlKey && e.key.toLowerCase() === 'u') { e.preventDefault(); showCopyrightToast(); return; }
+  if (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(e.key.toLowerCase())) { e.preventDefault(); showCopyrightToast(); return; }
+});
+document.addEventListener('dragstart', e => {
+  if (e.target.tagName === 'IMG' || (e.target.closest && e.target.closest('svg'))) e.preventDefault();
+});
+</script>
+
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback } = React;
+
+const _SALT = 'TSO2026';
+const _e = (s, n) => {
+  const p = s + ':' + n;
+  let r = '';
+  for (let i = 0; i < p.length; i++) r += String.fromCharCode(p.charCodeAt(i) ^ ((i + 7) * 3 & 0xFF));
+  return btoa(r);
+};
+const _d = (token) => {
+  const decoded = atob(token);
+  let r = '';
+  for (let i = 0; i < decoded.length; i++) r += String.fromCharCode(decoded.charCodeAt(i) ^ ((i + 7) * 3 & 0xFF));
+  return parseInt(r.split(':')[1], 10);
+};
+const _A0 = _e(_SALT, 0), _A1 = _e(_SALT, 1), _A2 = _e(_SALT, 2), _A3 = _e(_SALT, 3);
+
+const sanitizeStudentId = (v) => (v || '').replace(/[^0-9A-Za-z]/g, '').slice(0, 12);
+const sanitizeName = (v) => (v || '').replace(/[<>"'&\\]/g, '').slice(0, 50);
+
+const NUM_LEARN = 7;
+const TOTAL = 1 + NUM_LEARN + 3;
+const IDX_LAB = NUM_LEARN + 1;
+const IDX_RES = NUM_LEARN + 2;
+const IDX_ANA = NUM_LEARN + 3;
+
+const dict = {
+
+  zh: {
+    brand: "TSO",
+    title: "地緣政經趨勢演變下的中華民國臺灣主權獨立",
+    subtitle: "三方視角、歷史脈絡與規範性思辨 · 1943—2026",
+    nav_modules: "單元目錄", nav_prev: "← 上一單元", nav_next: "下一單元 →", nav_home: "首頁",
+    key_terms: "關鍵專有名詞", flip_prompt: "點擊翻轉",
+    flip_status: "已讀 {read} / 已顯示 {shown} / 總計 {total}",
+    flip_next: "下一組", flip_retry: "重新開始",
+    audio_read: "語音導覽",
+    quiz_title: "模組知識檢定",
+    quiz_status: "答對 {correct} / 已答 {answered} / 總計 {total}",
+    quiz_next: "下一組", quiz_retry: "重新測驗",
+    submit: "提交答案", score: "得分", correct: "正確", incorrect: "錯誤", explanation: "解析",
+    overview_label: "Overview 概述", highlights_label: "Highlights 重點",
+    deep_dive_label: "Deep Dive 深入解析", wrapup_label: "Wrap-up 總結",
+    normative_warning_title: "⚠️ 性質聲明:本模組為規範性思辨",
+    normative_warning: "本模組屬於規範性政策判斷(Normative Analysis),不同於前面模組的事實整理。本模組呈現的是一種有理由的觀點(a reasoned position),非中立分析。每節均附反方論點,請讀者保留判斷空間,自行形成立場。",
+    counter_view_label: "⚖️ 反方論點 / Counter-argument",
+    position_label: "🎯 主要論點 / Main Position",
+    evidence_label: "📊 經驗證據 / Empirical Evidence",
+
+    analytics_title: "學習歷程分析",
+    analytics_desc: "您的學習數據將儲存於本機瀏覽器,可匯出 CSV 作為複習依據。",
+    analytics_form_title: "基本資料",
+    analytics_group: "組別", analytics_group_select: "請選擇",
+    analytics_dept: "系級", analytics_dept_ph: "例:IBS3",
+    analytics_id: "學號", analytics_id_ph: "例:113212599",
+    analytics_name_en: "英文姓名", analytics_name_en_ph: "例:Shihmin Lo",
+    analytics_name_zh: "中文姓名", analytics_name_zh_ph: "例:王阿吉",
+    analytics_export_csv: "📥 匯出 CSV 歷程記錄",
+    analytics_fill_required: "請填寫完整資訊以解鎖匯出",
+    analytics_refresh_prompt: "是否刷新紀錄儲存?",
+    group_options: ["G1","G2","G3","G4","G5","G6","G7","G8","G9","G10","G11","G12","Others"],
+    analytics_total_time: "總學習時間", analytics_total_clicks: "總互動點擊",
+    analytics_overall_acc: "總體測驗答對率", analytics_card_usage: "學習卡使用率",
+    analytics_module: "模組", analytics_time: "停留時間",
+    analytics_clicks: "點擊次數", analytics_acc: "答對率",
+    analytics_correct_ans_total: "答對 / 已答 / 總題",
+    analytics_cards_read_total: "已讀 / 總卡",
+    analytics_no_data: "尚未測驗", analytics_sec: "秒", analytics_times: "次",
+    analytics_progress_title: "整體學習進度",
+    analytics_progress_visited: "已瀏覽", analytics_progress_not_visited: "未瀏覽",
+    analytics_progress_quiz_done: "已測驗",
+    analytics_wp_title: "弱點分析與複習建議",
+    analytics_wp_incorrect: "答錯題目:", analytics_wp_goto: "→ 前往複習此模組",
+    analytics_wp_allpass: "所有已測驗模組答對率均達 75% 以上,表現優異!",
+    analytics_wp_saved: "💾 學習歷程已自動儲存於本機瀏覽器",
+    analytics_wp_clear: "🗑 清除歷程",
+    analytics_wp_clear_confirm: "確定要清除所有學習歷程資料嗎?此操作無法復原。",
+    analytics_wp_tts_intro: "以下是您的弱點分析。",
+    analytics_wp_tts_module: "模組:{name},答對率 {acc}%,建議複習。",
+    analytics_wp_tts_allpass: "恭喜!所有已測驗模組答對率均達 75% 以上。",
+
+    // ============ M0 執行概要 ============
+    m0_nav: "0. 執行概要",
+    m0_title: "為什麼需要重新理解臺灣主權?",
+    m0_intro: "「台獨」不是一個單一概念。在臺灣內部、北京、華府,這個詞被三方賦予了完全不同的定義——背後是三套不同的主權立場、三段不同的歷史敘事、三組不同的策略利益。同樣的「現狀」,在臺灣現狀派眼中是「已主權獨立、不需再宣布」;在北京眼中則是「拒絕統治、具台獨性質」;在華府的論述中則是「需要避免被片面改變的微妙平衡」。本資源從 1943 開羅宣言開始追溯這場爭議的歷史法理根源,特別是 1951 舊金山和約那個關鍵的、沒有受讓方的「renounces」,一路梳理到 2024 賴清德的「互不隸屬」論述,以及 2026 中美關係的最新變化。前五個模組屬於事實整理,第六、七模組則進入規範性思辨,呈現公民可能面對的政策選擇。歡迎以開放、批判、自我形成判斷的方式使用本資源。",
+    m0_why: "為什麼這個主題重要?",
+    m0_why_desc: "臺海問題不只是國際關係教科書的章節,而是當代每位臺灣公民每日承擔的政治現實。理解三方視角差異,是建立有意義公共討論的起點。",
+    m0_modules: [
+      { num: "01", title: "三方視角 / Three Actors", desc: "ROC、PRC、US 對「台獨」定義差異" },
+      { num: "02", title: "歷史法理 / Historical Basis", desc: "從開羅宣言到舊金山和約的條約鏈" },
+      { num: "03", title: "現狀演進 / Status Evolution", desc: "1949 / 1991 / 2024 三時期對比" },
+      { num: "04", title: "當前實務 / Current Dynamics", desc: "賴清德路線與中美回應(2024–2026)" },
+      { num: "05", title: "核心結論 / Key Takeaways", desc: "中華民國臺灣作為折衷架構" },
+      { num: "06", title: "憲政防禦 / Constitutional Defence", desc: "規範性思辨:現行憲政足夠嗎?" },
+      { num: "07", title: "滲透與反擊 / Infiltration & Response", desc: "規範性思辨:如何防禦、如何積極存在?" }
+    ],
+    m0_stats: [
+      { val: "1943→2026", label: "時間範圍 / Time Span" },
+      { val: "3 方", label: "視角主體 / Actors" },
+      { val: "11", label: "關鍵文件 / Key Documents" },
+      { val: "§1–§13", label: "完整覆蓋 / Coverage" }
+    ],
+    m0_start: "開始學習 →",
+    m0_disclaimer_title: "📜 使用須知",
+    m0_disclaimer: "本資源含兩個性質不同的部分:M1–M5 為事實整理(歷史條約、政治論述、近年事件);M6–M7 為規範性思辨(政策判斷、立場討論)。後者明標立場性並附反方論點。請以自行形成判斷的方式使用,而非把任何模組當作結論灌輸。",
+
+    // ============ M1 三方視角 ============
+    m1_nav: "1. 三方視角",
+    m1_title: "「台獨」的三套定義",
+    m1_overview: "「台獨」並非單一固定概念,而是不同政治主體基於不同主權立場、歷史敘事、策略利益,對臺灣應有的法律地位所作的不同定義。",
+    m1_highlights: [
+      "ROC(現狀派):「已主權獨立,不需再宣布」——只有另建臺灣共和國才算台獨",
+      "PRC(北京):「拒絕 PRC 主權即具台獨性質」——定義範圍最寬",
+      "US(華府):「避免片面改變現狀」——關注的是穩定,不是法理",
+      "三方並非靜態立場,各自隨時間演變"
+    ],
+    m1_p1: "臺灣現狀派的論述基礎是事實主權(de facto sovereignty)。依 1933 蒙特維多公約四要件——永久人口、確定領土、政府、與他國交往能力——臺灣四項俱足。因此主流現狀派主張:臺灣本來就是主權獨立國家,不需要再次宣布獨立。這個立場形成「中華民國臺灣」路線:保留 ROC 國號、不接受 PRC 主權主張、不否認文化歷史連結。",
+    m1_p2: "北京的論述基礎有三層:歷史層(明清治理史)、戰時層(開羅、波茨坦承諾歸還)、繼承層(1949 PRC 繼承中國國際法人格)。三層中只有第三層具備明確國際法基礎,但前提是 ROC 在 1949 前已取得臺灣主權,這正是地位未定論攻擊的弱點。北京對台獨的定義最寬:法理宣布獨立是紅線,但強調兩國論、文化去中國化、拒絕九二共識也都被定性為不同層級的台獨傾向。",
+    m1_p3: "美國的核心目標不是台海穩定本身,而是避免被迫捲入台海戰爭、維持西太平洋策略平衡、保護美國同盟可信度。台海穩定是手段。法律支柱有三:1979 臺灣關係法(TRA)、三個聯合公報(關鍵詞 acknowledge 而非 recognize)、1982 六項保證。這套架構讓美國能同時支持臺灣自衛、又不正式承認臺灣國家地位,這就是策略模糊(strategic ambiguity)的法律外殼。",
+    m1_wrapup: "三方差異不只是政治立場的不同,而是基於不同歷史敘事、不同法理依據、不同策略利益所建構的不同概念世界。臺灣公民理解這三套定義,才能在公共討論中區分事實陳述與政治標籤、區分臺灣的主權主張與中國的話語陷阱、區分美國的承諾與美國的真正利益。",
+    m1_terms: [
+      { front: "de facto sovereignty", back: "事實主權。具備領土、人民、政府、對外交往能力的實際統治,不論國際承認狀況。" },
+      { front: "Montevideo Convention", back: "1933 蒙特維多公約。國家四要件:永久人口、確定領土、政府、與他國交往能力。獨派與現狀派的核心法理工具。" },
+      { front: "Strategic Ambiguity", back: "策略模糊。美國對台政策核心:既不明確支持台灣獨立,也不明確承認台灣國家地位,保留策略彈性。" },
+      { front: "acknowledge ≠ recognize", back: "三公報關鍵措辭:美國「認知」(acknowledge)一中政策,但未「承認」(recognize)臺灣是中國一部分。差一個字差很多。" },
+      { front: "Taiwan Relations Act", back: "1979 臺灣關係法。美國國內法,提供臺灣防禦性武器、視非和平方式解決為嚴重關切。" },
+      { front: "Six Assurances", back: "1982 六項保證。美國對台承諾:不設停售武器期限、不修改 TRA、不施壓談判等。" },
+      { front: "九二共識", back: "1992 兩岸事務性會談的口頭共識。雙方對一中內涵的詮釋有重大差異,北京與部分政黨主張其存在,獨派否認其法律效力。" },
+      { front: "中華民國臺灣", back: "蔡英文以來政府的官方表述,試圖整合 ROC 憲政延續性與臺灣主體性。" }
+    ],
+    m1_q: [
+      { q: "依現狀派論述,臺灣不需再次宣布獨立的主要法理依據是?", opts: ["開羅宣言","蒙特維多公約四要件","臺灣關係法","聯合國憲章"], ans: _A1, exp: "現狀派依 1933 蒙特維多公約四要件主張臺灣已是主權國家,不需再次宣布獨立。" },
+      { q: "美國三公報對一中政策使用的英文動詞是?", opts: ["recognize","acknowledge","accept","endorse"], ans: _A1, exp: "三公報使用 acknowledge(認知),而非 recognize(承認)。這個差異是策略模糊的法律外殼。" },
+      { q: "北京對台獨定義最廣,認為以下哪一項即具台獨性質?", opts: ["僅有法理宣布獨立","拒絕 PRC 主權主張","僅有修憲改國號","僅有舉行獨立公投"], ans: _A1, exp: "北京視任何拒絕 PRC 主權的狀態為台獨傾向,範圍最寬。" },
+      { q: "美國對台政策的真正核心目標是?", opts: ["臺灣主權獨立","台海穩定本身","維護美國亞太策略利益","推動兩岸統一"], ans: _A2, exp: "美國真正核心是維護自身策略利益。台海穩定是手段,不是目的。" },
+      { q: "中華民國臺灣路線的特徵不包括?", opts: ["保留 ROC 國號","主權論述為已獨立","廢除中華民國憲政體制","不接受 PRC 主權主張"], ans: _A2, exp: "中華民國臺灣路線保留 ROC 憲政架構,試圖整合憲政延續性與臺灣主體性。" },
+      { q: "1982 年六項保證是美國對誰的承諾?", opts: ["中華人民共和國","臺灣(中華民國)","聯合國","日本"], ans: _A1, exp: "六項保證是美國對臺承諾。" }
+    ],
+
+    // ============ M2 歷史法理 ============
+    m2_nav: "2. 歷史法理",
+    m2_title: "從開羅宣言到舊金山和約",
+    m2_overview: "今日的主權爭議,根源於 1943–1952 一連串文件的法律性質爭議。理解這些文件的條約性、簽署狀況、文本措辭,才能看清三方論述的法理弱點。",
+    m2_highlights: [
+      "1943 開羅宣言:新聞公報性質,無簽署 — 主流國際法學界不視為條約",
+      "1951 舊金山和約 §2(b):日本「放棄」臺澎主權,但未指定受讓方",
+      "對比 1895 馬關條約 cede to Japan(有受讓方)vs 1951 SFPT renounces(無受讓方)",
+      "1952 臺北和約重申 SFPT,1972 日本片面宣布失效",
+      "杜勒斯 1954 明言:臺澎技術性主權從未解決"
+    ],
+    m2_p1: "1943 開羅宣言由美、英、中發表,內容是「滿洲、臺灣、澎湖應歸還中華民國」。但檔案實際標題是 Press Communiqué(新聞公報),三方均未簽署。依《維也納條約法公約》§2,條約須具備書面、國家間、產生法律拘束力之意圖三要件。開羅宣言缺第三要件——沒有簽署、未經批准。因此主流國際法學界(包括日本、英國學界)多認定:開羅宣言不具條約地位,性質為戰時政策意向書。",
+    m2_p2: "1951 舊金山和約是真正具國際法效力的處理文件,49 國簽署。第 2 條 (b) 款原文:Japan renounces all right, title and claim to Formosa and the Pescadores。關鍵分析:renounces(放棄)明確,但無 to 受讓方。對比 1895《馬關條約》:China cedes to Japan in perpetuity...,有明確的 to Japan。一個介系詞 to 的有無,構成 80 年論述戰爭的源頭。",
+    m2_p3: "為何 ROC 與 PRC 都未受邀簽署 SFPT?1950 韓戰後美國對中國代表權立場改變,英國已承認 PRC、美國仍承認 ROC,妥協結果是兩個中國都不邀請。改由日本與 ROC 另簽 1952 臺北和約。但 1972 日中建交後,日本片面宣布臺北和約失效。日本首相池田勇人 1964 答詢明言:依 SFPT 字面,臺灣不屬於中華民國,ROC 對臺行使的是「過渡性施政權」。",
+    m2_wrapup: "歷史法理脈絡告訴我們:今日三方論述各有其法理弱點。PRC 須先證明 ROC 已取得臺灣主權才能談繼承,但 SFPT 文本不支持此前提;ROC 傳統立場依賴開羅、波茨坦,但國際法學界多不認可其條約地位;獨派與現狀派依 SFPT 主張地位未定或已獨立,但缺乏明確國際承認。沒有一方占據絕對法理優勢——這正是台海問題複雜性的根源。",
+    m2_terms: [
+      { front: "Cairo Declaration 1943", back: "開羅宣言。美、英、中發表,主張臺澎歸還中華民國。性質為 Press Communiqué(新聞公報),三方均未簽署。" },
+      { front: "Potsdam Proclamation 1945", back: "波茨坦公告。重申開羅宣言條款必須實施。性質為 Proclamation,非條約。" },
+      { front: "General Order No. 1", back: "1945.9.2 麥克阿瑟發布的一般命令第一號,指定中國戰區日軍向蔣介石投降。性質為盟軍軍事命令。" },
+      { front: "SFPT §2(b)", back: "1951 舊金山和約第 2 條 (b) 款:Japan renounces all right, title and claim to Formosa and the Pescadores. 關鍵:無受讓方。" },
+      { front: "Treaty of Taipei 1952", back: "中日和約。日本 + ROC 雙邊條約,重申 SFPT 但仍未指明歸屬。1972 日本片面宣布失效。" },
+      { front: "地位未定論", back: "Theory of Undetermined Status。源於 SFPT 未指明臺澎歸屬。杜魯門 1950、杜勒斯 1954、池田勇人 1964 均有相關表述。" },
+      { front: "Vienna Convention §2", back: "維也納條約法公約 §2。條約三要件:書面、國家間、產生法律拘束力之意圖。開羅宣言因缺第三項而不具條約地位。" },
+      { front: "State Succession", back: "國家繼承理論。PRC 主張繼承中國國際法人格;反方主張 ROC 從未完成主權取得故 PRC 無從繼承。" }
+    ],
+    m2_q: [
+      { q: "依《維也納條約法公約》§2,以下何者不是條約的構成要件?", opts: ["書面形式","國家間訂立","政治宣傳目的","產生法律拘束力之意圖"], ans: _A2, exp: "條約三要件是書面、國家間、產生法律拘束力之意圖。政治宣傳目的不是要件。" },
+      { q: "1951 舊金山和約第 2(b) 款關鍵特徵是?", opts: ["指定中華民國為臺澎受讓國","日本放棄臺澎但無受讓方","僅日本與中華民國簽署","由聯合國託管臺灣"], ans: _A1, exp: "SFPT §2(b) 明確 renounces,但無 to 受讓方。這是地位未定論的核心文本依據。" },
+      { q: "1895 馬關條約與 1951 SFPT 在主權移轉用語上的關鍵差異?", opts: ["馬關條約 cede to Japan(有受讓方);SFPT renounces(無受讓方)","兩者措辭相同","SFPT 用語更明確指定中國","馬關條約未指明受讓方"], ans: _A0, exp: "1895:cede to Japan,有明確受讓方;1951:renounces,無受讓方。一個介系詞 to 的有無構成主權爭議的核心。" },
+      { q: "為何 ROC 與 PRC 都未受邀簽署 SFPT?", opts: ["兩者均不承認 SFPT","1950 韓戰後英美對中國代表權立場分歧","因蘇聯反對","因日本拒絕","因聯合國決議"], ans: _A1, exp: "英國 1950.1 承認 PRC,美國仍承認 ROC,雙方妥協:兩個中國都不邀請。" },
+      { q: "1964 日本首相池田勇人對 ROC 在臺地位的表述是?", opts: ["完整主權","過渡性施政權","聯合國託管","軍事佔領"], ans: _A1, exp: "池田勇人答詢:依 SFPT 字面,臺灣不屬於中華民國,ROC 對臺為過渡性施政權。" },
+      { q: "PRC 國家繼承論的最大法理弱點是?", opts: ["缺乏歷史依據","須先證明 ROC 在 1949 前已取得臺灣主權","聯合國未承認","美國反對"], ans: _A1, exp: "繼承論前提是被繼承者已取得權利。但 SFPT 文本不支持 ROC 在 1949 前已完成主權取得,故繼承論基礎不穩。" }
+    ],
+
+    // ============ M3 現狀演進 ============
+    m3_nav: "3. 現狀演進",
+    m3_title: "三時期對照:1949 / 1991 / 2024",
+    m3_overview: "ROC 在臺的政治地位歷經三次重大轉變:1949 內戰結束、1991 終止動員戡亂、2024 賴清德新階段。每次轉變都重新定義「現狀」的內涵。",
+    m3_highlights: [
+      "1949:ROC 主張代表全中國,國際承認多",
+      "1991:終止動員戡亂條款,不再爭中國代表權",
+      "2024:互不隸屬論,主權實質範圍縮限為臺澎金馬",
+      "「現狀」本身一直在演變,從未靜態",
+      "事實主權持續強化,法理地位仍懸而未決"
+    ],
+    m3_p1: "1949 之前,中華民國憲法的領土範圍依「固有疆域」涵蓋全中國。蔣介石遷臺後,憲法本文未改,但增列動員戡亂時期臨時條款,實質上開啟威權治理。國際上,ROC 仍代表中國席位於聯合國安理會,獲多數國家承認。這個時期的「現狀」是反共復國的暫時權宜,理論上臺灣治理只是過渡。",
+    m3_p2: "1991 是關鍵分水嶺。李登輝主政下,終止動員戡亂時期臨時條款,並啟動首次修憲。意義不只在於民主化,更在於 ROC 默認不再爭中國代表權——憲政體制承認 PRC 在中國大陸的有效統治。從這時起,ROC 的有效統治範圍正式收縮為「臺澎金馬」(增修條文「自由地區」表述)。這是「中華民國臺灣化」(ROC Taiwanization)的法律起點。",
+    m3_p3: "2024 賴清德就職標誌新階段。就職演說明言「中華民國與中華人民共和國互不隸屬」。這句話本身,蔡英文時代已使用;但賴清德進一步將其與「台獨」連結。北京定性為新兩國論,啟動聯合利劍-2024A/B 兩波圍臺演習。2025.3 賴政府進一步將 PRC 定性為境外敵對勢力,提出 17 項策略。此一階段最重要的特徵是:法理憲政無變動,但總統論述持續擴張事實主權的政治意涵。",
+    m3_wrapup: "三時期對照清楚顯示「現狀」是動態概念。1949 的現狀是反共復國,1991 的現狀是民主轉型 + 默認分治,2024 的現狀則是事實主權的論述擴張。「維持現狀」這四個字,在不同時代意義截然不同。理解這點,有助於評估賴政府路線究竟是「事實陳述」還是「實質質變」——這正是當前藍綠陣營與北京、華府之間最主要的詮釋戰場。",
+    m3_terms: [
+      { front: "動員戡亂時期臨時條款", back: "1948–1991 凍結部分憲法本文的特別法。其終止象徵 ROC 不再以軍事手段爭中國代表權。" },
+      { front: "終止動員戡亂", back: "1991 李登輝宣告終止。意義:民主化啟動 + 默認兩岸分治。" },
+      { front: "自由地區", back: "增修條文用語,指 ROC 有效統治範圍(臺澎金馬)。法律上承認與大陸地區的實質區隔。" },
+      { front: "ROC Taiwanization", back: "中華民國臺灣化。1991 後 ROC 體制本土化、民主化、實質範圍縮限的長期趨勢。" },
+      { front: "互不隸屬", back: "蔡英文以來、賴清德深化的論述:中華民國與中華人民共和國互不隸屬。被北京視為新兩國論。" },
+      { front: "境外敵對勢力", back: "2025.3 賴政府正式對 PRC 的定性。配套提出 17 項策略,標誌兩岸關係新階段。" },
+      { front: "事實主權擴張", back: "在不修改憲法的前提下,以總統論述、施政實踐、國際交往逐步擴張臺灣主權的政治意涵。" },
+      { front: "聯合利劍", back: "PRC 對賴清德路線的軍事回應。2024A(5月)、2024B(10月)兩波圍臺演習。" }
+    ],
+    m3_q: [
+      { q: "1991 終止動員戡亂的主要憲政意義是?", opts: ["重新統一全中國","民主化啟動 + 默認兩岸分治","廢除中華民國憲法","與 PRC 建立邦交"], ans: _A1, exp: "終止動員戡亂同時啟動民主化,也象徵 ROC 不再以軍事手段爭中國代表權。" },
+      { q: "增修條文中「自由地區」一詞所指?", opts: ["全中國","臺澎金馬","僅臺灣本島","海外華人地區"], ans: _A1, exp: "增修條文用「自由地區」指 ROC 有效統治範圍(臺澎金馬),與「大陸地區」對應。" },
+      { q: "「中華民國臺灣化」(ROC Taiwanization)的核心特徵?", opts: ["保留 ROC 名稱但實質本土化、民主化、範圍縮限","廢除 ROC 改為臺灣共和國","與 PRC 合併","回到 1949 前體制"], ans: _A0, exp: "ROC Taiwanization 是 1991 後的長期趨勢:保留名稱,但體制、民主、範圍均朝本土化發展。" },
+      { q: "2025.3 賴政府將 PRC 正式定性為?", opts: ["敵國","境外敵對勢力","友邦","中性國家"], ans: _A1, exp: "2025.3 賴政府將 PRC 定性為境外敵對勢力,並提出 17 項策略。" },
+      { q: "2024 賴清德論述的關鍵特徵是?", opts: ["修改憲法","以總統論述擴張事實主權的政治意涵","宣布臺獨","與 PRC 統一談判"], ans: _A1, exp: "賴路線最重要特徵:法理憲政無變動,但總統論述持續擴張事實主權的政治意涵。" },
+      { q: "聯合利劍-2024A 與 2024B 的性質?", opts: ["臺灣軍演","美中聯合演習","PRC 對賴路線的軍事回應(圍臺演習)","聯合國維和"], ans: _A2, exp: "聯合利劍是 PRC 對賴清德路線的軍事回應,2024A 在 5 月就職後、2024B 在 10 月雙十講話後。" }
+    ],
+
+    // ============ M4 當前實務 ============
+    m4_nav: "4. 當前實務",
+    m4_title: "賴清德路線與中美回應(2024–2026)",
+    m4_overview: "理解當前台海動態,必須區分三個層次:臺灣的論述擴張、北京的反制升級、美國的多層反應。混淆這三層,常導致誤判。",
+    m4_highlights: [
+      "賴清德論述:從 2024.5 互不隸屬,到 2025.3 境外敵對勢力 17 項策略",
+      "PRC 反制:2024.5 與 2024.10 聯合利劍演習、話語升級",
+      "美國反應須分三層:官方政策、短期戰術、智庫評論",
+      "Trump 二任後出現短期戰術籌碼化動作,但有 2019 歷史前例",
+      "「美國的策略模糊面臨被迫表態」,目前仍主要在智庫層面"
+    ],
+    m4_p1: "賴清德論述演進有清晰時間軸:2023.12 總統辯論首次明言「互不隸屬,這就是台獨定義」;2024.5.20 就職演說重申;2024.10 雙十講話被北京定性為新兩國論;2025.3.13 將 PRC 正式定性為境外敵對勢力,提出 17 項策略;2025.5 執政周年談話則被觀察者解讀為降溫。此一論述軌跡的核心特徵:在不修改 ROC 憲法的前提下,以總統論述持續擴張事實主權的政治意涵。",
+    m4_p2: "北京的反制依循紅線分級。對賴 5.20 演說,啟動聯合利劍-2024A 圍臺演習(5.23–24);對 10 月雙十講話,啟動 2024B 演習;2025 後話語升級,從「台獨分子」升格為「兩岸和平破壞者」「台海危機製造者」。北京操作邏輯:沒踩紅線(法理宣布獨立)就不武統,但會用灰色地帶手段(經貿制裁、認知作戰、軍機繞臺、招待里長)持續施壓。",
+    m4_p3: "美國反應必須分三層處理:Layer A 官方政策層(NSS、TRA、軍售常軌)迄今未對賴路線本身明確表態;Layer B 短期戰術層 2025–26 出現籌碼化動作,如取消顧立雄訪美、延後賴過境紐約、軍售延宕——但這有 2019 Trump 一任的歷史前例,並非新模式;Layer C 智庫層(Brookings、GTI、CSIS)是擔憂主要存在的地方。混淆這三層是當前討論最常見的錯誤。例如把 2026.5 Trump 一句口頭發言視為「最明確官方訊號」,就是把 Layer B 誤讀為 Layer A。",
+    m4_wrapup: "2024–2026 動態的結構性意義:賴政府路線在內部鞏固本土派、但面臨朝小野大的政治阻力;對 PRC 觸發兩波圍臺演習與話語升級;對美國則出現多層次的複雜回應。截至 2026 中,核心判斷是:美國的策略模糊面臨被迫表態的壓力,主要存在於智庫分析層面,而非已成事實的官方表態。將短期戰術性操作誤讀為策略性轉變,是當前討論常見的混淆。",
+    m4_terms: [
+      { front: "互不隸屬", back: "Mutual non-subordination。蔡英文使用,賴清德深化。被北京定性為新兩國論。" },
+      { front: "新兩國論", back: "北京對賴清德「互不隸屬」論述的定性。源於李登輝 1999 兩國論的延續說。" },
+      { front: "境外敵對勢力", back: "Hostile foreign force。2025.3 賴政府對 PRC 的正式定性,配套 17 項策略。" },
+      { front: "聯合利劍-2024A/B", back: "PRC 兩波圍臺演習:2024.5 賴 520 演說後、2024.10 雙十講話後。" },
+      { front: "灰色地帶", back: "Grey zone。介於和平與戰爭之間的施壓手段:軍機繞臺、經貿制裁、認知作戰、招待里長等。" },
+      { front: "Layer A/B/C 分析", back: "理解美國反應的三層架構:A 官方政策、B 短期戰術、C 智庫評論。混淆三層常致誤判。" },
+      { front: "策略模糊壓力", back: "Pressure on Strategic Ambiguity。當臺海論述持續升溫,美國「既援臺、又抑制法理台獨」的雙重立場面臨被迫表態的壓力。" },
+      { front: "Trump 一任前例 2019", back: "Trump 一任時延宕對臺戰機軍售以促成對中貿易談判,後談判破局、軍售恢復。此模式並非 Trump 二任獨有。" }
+    ],
+    m4_q: [
+      { q: "賴清德首次明言「互不隸屬,這就是台獨定義」是在?", opts: ["2024.5 就職演說","2023.12 總統辯論","2025.3 境外敵對勢力宣告","2024.10 雙十講話"], ans: _A1, exp: "2023.12 總統辯論首次明言;2024.5 就職演說重申。" },
+      { q: "PRC 對賴 520 就職演說的軍事回應是?", opts: ["聯合利劍-2024A 圍臺演習","東風飛彈試射","封鎖臺灣海峽","海軍登陸演練"], ans: _A0, exp: "聯合利劍-2024A 在 5.23–24 啟動,是對 5.20 就職演說的直接回應。" },
+      { q: "美國反應分析的三層架構中,哪一層擔憂最為集中?", opts: ["Layer A 官方政策","Layer B 短期戰術","Layer C 智庫評論","三層平均分布"], ans: _A2, exp: "智庫層(Brookings、GTI、CSIS 等)是擔憂集中存在處。官方政策迄今未對賴路線本身明確表態。" },
+      { q: "Trump 二任後對臺的籌碼化動作,歷史前例可追溯至?", opts: ["完全沒有前例","2019 Trump 一任延宕對臺軍售","2008 金融危機","2016 大選"], ans: _A1, exp: "2019 Trump 一任時即延宕對臺戰機軍售以促成對中貿易談判,後談判破局、軍售恢復。並非新模式。" },
+      { q: "「混淆三層分析」的最常見錯誤是?", opts: ["把官方政策當智庫評論","把智庫評論當官方政策","把短期戰術當策略性轉變","以上 B、C 皆是"], ans: _A3, exp: "兩種典型錯誤:把智庫擔憂讀為官方表態、把短期戰術操作讀為策略性政策轉變。" },
+      { q: "2025.3 境外敵對勢力定性的配套策略數量?", opts: ["10 項","17 項","21 項","30 項"], ans: _A1, exp: "賴政府提出 17 項策略,涵蓋國安、媒體、認知作戰等面向。" }
+    ],
+
+    // ============ M5 核心結論 ============
+    m5_nav: "5. 核心結論",
+    m5_title: "中華民國臺灣作為折衷架構",
+    m5_overview: "綜合前四模組,可形成幾項核心結論:台獨非單一定義、中華民國臺灣為折衷架構、美國較接近支持現狀型 ROC、討論需區分三層分析。",
+    m5_highlights: [
+      "「台獨」不是單一定義,三方各有不同詮釋",
+      "「中華民國臺灣」成為現階段最可運作的政治平衡",
+      "美國最能接受「維持 ROC 架構下的臺灣自治現狀」",
+      "討論台海須區分歷史法理層、政治論述層、政策行動層",
+      "三層常被混為一談,導致誤判"
+    ],
+    m5_p1: "第一項結論:台獨非單一定義。臺灣現狀派認為只有另建臺灣共和國才算;北京認為拒絕 PRC 主權即具台獨性質;美國則關注是否片面改變現狀。三套定義基於不同的主權哲學、不同的歷史敘事、不同的策略利益。在公共討論中常見的錯誤是用一方定義評斷另一方行為——例如用北京定義評賴清德、用獨派定義評馬英九——這必然導致對話失敗。",
+    m5_p2: "第二項結論:中華民國臺灣作為折衷架構。它同時具備臺灣民主正當性、ROC 憲政延續性、事實自治、未正式法理切割四項特徵。對臺灣內部,它整合了統獨光譜的多數區段;對 PRC,它保留了「未法理獨立」的緩衝;對美國,它符合「策略模糊」的需求。這個架構不完美——獨派覺得太保守、深藍覺得太本土、北京覺得是漸進台獨——但它是現階段台海最可運作的政治平衡。",
+    m5_p3: "第三項結論:三層分析架構。討論台海議題,須區分歷史法理層(條約效力、國家繼承、地位未定)、政治論述層(互不隸屬、新兩國論、九二共識)、政策行動層(軍售、演習、外交動作)。三層運作邏輯不同,影響因素不同,應對策略也不同。把法理問題誤為政治問題、把政治論述誤為政策行動、把官方動作誤為智庫評論,都會導致嚴重誤判。",
+    m5_wrapup: "本資源前五個模組的核心訊息:理解台海問題需要的不是單一立場,而是對複雜性的尊重——對歷史的尊重、對法理的尊重、對三方各自合理性的尊重、對自身判斷限制的尊重。在這個基礎上,公民才能形成有意義的政策討論。接下來兩個模組進入規範性思辨區,將呈現具體政策選項與其優劣,但讀者請保留自行判斷的空間。",
+    m5_terms: [
+      { front: "折衷架構", back: "Compromise Framework。中華民國臺灣同時整合民主正當性、ROC 憲政延續、事實自治、未法理切割四要素,成為現階段台海政治平衡。" },
+      { front: "三層分析架構", back: "Three-Layer Framework:歷史法理層、政治論述層、政策行動層。各層運作邏輯不同,應對策略不同。" },
+      { front: "現狀型 ROC", back: "Status-quo ROC。維持 ROC 架構下的臺灣自治現狀。美國最能接受的型態。" },
+      { front: "策略模糊內部一致性", back: "Internal Consistency of Strategic Ambiguity。美國立場的內部矛盾——既援臺又抑制法理台獨——是其論述弱點。" },
+      { front: "ROC 弱點", back: "傳統 ROC 立場依賴開羅、波茨坦,但國際法學界多不認可其條約地位。" },
+      { front: "PRC 弱點", back: "國家繼承論須先證明 ROC 已取得臺灣主權,但 SFPT 文本不支持此前提。" },
+      { front: "獨派弱點", back: "依 SFPT 主張地位未定或已獨立,但缺乏明確國際承認。" },
+      { front: "誤判類型", back: "三類常見誤判:把法理誤為政治、把政治誤為政策、把官方誤為智庫。" }
+    ],
+    m5_q: [
+      { q: "「中華民國臺灣」折衷架構的四要素不包括?", opts: ["臺灣民主正當性","ROC 憲政延續性","與 PRC 完成統一談判","未正式法理切割"], ans: _A2, exp: "折衷架構整合民主正當性、ROC 延續、事實自治、未法理切割。與 PRC 統一不在其內。" },
+      { q: "三層分析架構不包括以下哪一層?", opts: ["歷史法理層","政治論述層","經濟貿易層","政策行動層"], ans: _A2, exp: "三層架構是歷史法理層、政治論述層、政策行動層。經濟貿易層不屬於本架構。" },
+      { q: "美國最能接受的台海狀態是?", opts: ["臺灣法理獨立","維持 ROC 架構下的臺灣自治現狀","PRC 武統","聯合國託管"], ans: _A1, exp: "美國最能接受現狀型 ROC,前提是臺灣不主動推進法理變更、PRC 不武統。" },
+      { q: "三方論述各有其法理弱點。PRC 的最大弱點是?", opts: ["缺乏歷史依據","國家繼承論須先證明 ROC 已取得主權","聯合國未承認","沒有軍事力量"], ans: _A1, exp: "繼承論前提是 ROC 已完成主權取得,但 SFPT 文本不支持此前提。" },
+      { q: "三層分析中,2024 賴清德「互不隸屬」屬於?", opts: ["歷史法理層","政治論述層","政策行動層","三層皆是"], ans: _A1, exp: "「互不隸屬」是總統論述,屬政治論述層。它影響但不直接構成歷史法理變動或政策行動。" },
+      { q: "公共討論常見的誤判類型?", opts: ["用一方定義評斷另一方","混淆三層分析","把短期戰術誤為策略性轉變","以上皆是"], ans: _A3, exp: "三類誤判都很常見,且常複合出現。" }
+    ],
+
+
+    // ============ M6 憲政防禦(規範性思辨)============
+    m6_nav: "6. 憲政防禦",
+    m6_title: "憲政防禦:現行架構足夠嗎?",
+    m6_normative: true,
+    m6_overview: "本模組從事實層轉入規範性思辨。問題是:現行憲法+增修條文是否足以防禦現狀?若要增修,可從何處先行?本模組呈現一種有理由的觀點,並列反方論點,讓讀者自行判斷。",
+    m6_highlights: [
+      "結構性防禦(架構保障):✅ 已建立",
+      "程序性防禦(執行機制):⚠️ 部分建立",
+      "實質性防禦(社會韌性):❌ 嚴重不足",
+      "修憲門檻 962 萬同意票=事實上凍結",
+      "修法優先、修憲謹慎"
+    ],
+    m6_position: "現行憲法+增修條文已具備結構性防禦,但程序性與實質性防禦存在缺口。憲政架構像房屋的牆與梁——已經堅固;但門窗鎖、警報器、住戶警覺這些軟體防禦嚴重落後。",
+    m6_p1: "現行架構盤點:領土變更高門檻(增修 §4-V)、修憲高門檻(立委 1/4 提議、3/4 出席、3/4 決議 + 公民複決同意票過選舉人總額半數)、總統民選、大法官違憲審查。最關鍵的是釋字 499 號(2000):大法官明示自由民主憲政秩序不得修改——即使修憲機關亦不得修改。這建立了「修憲不能毀憲」的法理基礎。三層防禦評估:結構性防禦已建立,程序性防禦(反滲透法、國安五法)已立但執行能量不足,實質性防禦(媒體、認知作戰、世代分化、地方派系)嚴重不足。",
+    m6_p2: "若要增修,應遵循「修法優先、修憲謹慎」原則。修憲門檻 962 萬同意票=比歷屆總統當選票數還高,事實上構成修憲凍結。2005 第七次修憲以來,僅 2022 年 18 歲公民權嘗試一次,以 564 萬票/962 萬門檻失敗。建議優先順序:第一波低風險(18 歲公民權重啟、不在籍投票)、第二波中風險(公投綁大選、大法官提名門檻)、第三波高風險(降低修憲門檻——既能讓善意修憲通過,也能讓未來親中多數修憲更容易)、絕對不可碰(國號、國旗、領土範圍)。",
+    m6_p3: "「降低修憲門檻」的雙面性需特別注意。誘因:現行門檻使所有修憲案實際都會失敗,憲法僵化。風險:降低門檻同時降低未來「親中多數修憲」的難度。在當前北京威脅持續、認知作戰嚴峻、社會分裂明顯的情況下,本立場判斷:修憲僵化反而是穩定來源。寧可僵化,不可冒險——這是基於對民主防禦的價值預設,並非中立分析。",
+    m6_counter: "反方論點值得認真對待:(1) 過度警戒論——現行架構已是世界最嚴格之一,再強化將傷害民主自由(馬英九立場)。(2) 修憲必要論——憲法本文仍寫「中華民國領土依其固有疆域」(§4),與現實嚴重脫節,應正名以符實質。(3) 憲政穩定論——頻繁討論修憲本身就會製造不穩定。(4) 修憲門檻違反多數民主論——超高門檻違反多數決原則,少數可永久綁架憲法。(5) 執法不公論——批評者認為現行反滲透法執法有政治選擇性。",
+    m6_evidence: "2022 年 18 歲公民權修憲案以 564 萬票/962 萬門檻失敗——證明修憲門檻極高,對防止不利於現狀的修憲構成強保障。反滲透法自 2020 施行至 2025,地檢累計偵辦約 10 餘案,多數尚未定讞。V-Dem 調查:臺灣是全球遭受外國假資訊攻擊最嚴重的地方之一。釋字 499(2000)已建立自由民主憲政秩序不可修改之底線。",
+    m6_wrapup: "規範性思辨沒有客觀正確答案。本模組立場是:結構性夠、實質性不足,寧可僵化、不可冒險。但反方論點同樣有理——尤其「修憲門檻違反多數民主」的質疑值得深思。請讀者保留自行判斷的空間,而非把本模組結論當作標準答案。",
+    m6_terms: [
+      { front: "釋字 499 號", back: "2000 大法官解釋。明示自由民主憲政秩序不得修改,建立「修憲不能毀憲」的法理基礎。" },
+      { front: "修憲門檻 962 萬", back: "增修條文 §12 程序:立委 1/4 提議、3/4 出席、3/4 決議 + 公民複決同意票過選舉人總額半數(約 962 萬)。" },
+      { front: "結構性 vs 程序性 vs 實質性防禦", back: "三層防禦架構。結構性=憲法架構;程序性=反滲透法、國安五法;實質性=媒體環境、社會韌性。" },
+      { front: "反滲透法 2020", back: "中華民國 2020 公告法案。規範「一個條件、五種行為」:接受敵對勢力指示而從事政治獻金、助選、遊說、破壞集會、散布假訊息。" },
+      { front: "國安五法 2019", back: "兩岸條例、刑法、國家機密保護法等修法套組。涵蓋兩岸協議監督、退休將領管制、外患罪擴張等。" },
+      { front: "境外勢力影響透明法", back: "Foreign Influence Transparency Scheme 概念。採登記制揭露代理人,如澳洲 FITS、美國 FARA。2019 草案被擱置。" },
+      { front: "降低修憲門檻雙面性", back: "降門檻既能讓善意修憲(18 歲公民權)通過,也能讓未來親中多數修憲更容易。當前情境下寧可僵化。" },
+      { front: "規範性 vs 描述性", back: "Normative vs Descriptive。前者談「應該」(政策判斷),後者談「是什麼」(事實整理)。本模組屬規範性。" }
+    ],
+    m6_q: [
+      { q: "釋字 499 號的關鍵意義是?", opts: ["允許廢除中華民國","明示自由民主憲政秩序不得修改","規定修憲門檻","規定總統選舉方式"], ans: _A1, exp: "釋字 499 建立「修憲不能毀憲」原則,即使修憲機關亦不得修改自由民主憲政秩序。" },
+      { q: "現行修憲公民複決的有效同意票門檻?", opts: ["超過投票人數半數","超過選舉人總額半數(約 962 萬)","超過 1000 萬","出席者過半"], ans: _A1, exp: "增修條文 §12 規定:有效同意票過選舉人總額之半數,約 962 萬。" },
+      { q: "三層防禦中,目前嚴重不足的是?", opts: ["結構性防禦","程序性防禦","實質性防禦","三層皆充足"], ans: _A2, exp: "結構性已建立、程序性部分建立,但實質性(媒體環境、社會韌性、認知作戰)嚴重不足。" },
+      { q: "本立場主張「修法優先、修憲謹慎」的主要理由?", opts: ["修憲程序簡單","修法成本低、政治阻力小","修憲不重要","憲法不應修改"], ans: _A1, exp: "修法只需立院過半即可,修憲需 962 萬公民複決同意。優先修法可達成相當功能。" },
+      { q: "降低修憲門檻的最大風險是?", opts: ["完全沒有風險","也讓未來親中多數修憲更容易","違憲","技術困難"], ans: _A1, exp: "降門檻雙面性:讓善意修憲通過、也讓惡意修憲更容易。本立場主張寧可僵化。" },
+      { q: "規範性政策分析與描述性事實整理的關鍵差異?", opts: ["前者談「應該」、後者談「是什麼」","前者更客觀","後者必有立場","兩者完全相同"], ans: _A0, exp: "規範性(normative)談應該怎麼做,描述性(descriptive)談事實是什麼。本模組為前者。" }
+    ],
+
+    // ============ M7 滲透與反擊(規範性思辨)============
+    m7_nav: "7. 滲透與反擊",
+    m7_title: "代理人滲透防禦與積極反擊",
+    m7_normative: true,
+    m7_overview: "兩個規範性問題:面對中國以代理人掌控國會與地方民代的統戰,應如何防禦?臺灣在積極面可以如何反擊?同樣呈現一種有理由的觀點,並列反方論點。",
+    m7_highlights: [
+      "中國滲透從直接情報轉向購買影響力(銳實力)",
+      "防禦三層:揭露 + 限制 + 教育",
+      "最大破口在地方層級(村里長、地方派系)",
+      "積極反擊應走「不對稱的積極存在」",
+      "不在軍事或經濟總量正面對抗"
+    ],
+    m7_position: "單靠刑事追訴不足以應對代理人滲透。需建立揭露→限制→教育三層防禦體系,並接受無法零滲透的現實,目標應為降低滲透有效性。積極反擊應從被動防禦轉向不對稱的積極存在——用民主示範、矽盾、認知戰經驗、公民連結四個槓桿創造效應。",
+    m7_p1: "中國滲透手法的演進可分三階段:1990s–2000s 傳統情報滲透(共諜案);2010s 商業統戰(兩岸交流);2020s+ 銳實力綜合滲透(網軍+代理人+地方包圍)。當前主要管道:里長/地方民代旅遊招待、代理人參選、假民調操作、網媒網軍、同鄉會宗教文化團體、政黨資助。最大結構性弱點在地方層級:村里長、地方議會、宗教/同鄉會團體——監察密度最低、選民資訊最不對稱、利益交換最隱蔽。中央層級反而較易防禦。",
+    m7_p2: "防禦三層體系:Layer 1 揭露(學澳洲 FITS、美國 FARA)——強制登記為外國代理人、公開資金來源。核心原則「揭露 ≠ 禁言」,讓選民知道誰為了誰說話。Layer 2 限制——反滲透法、國安五法、政治獻金法、政黨法已有,需強化執行能量。Layer 3 教育——媒體識讀、公民教育、獨立事實查核、跨族群對話。三層中,實質性防禦最薄弱,也最關鍵。",
+    m7_p3: "積極反擊四大策略支柱:(1) 民主示範——臺灣作為華語民主存在本身,即是對 PRC 體制最直接的反駁。PRC 無法仿製;(2) 矽盾 2.0——半導體鏈整體嵌入全球民主國家(美亞利桑那、日熊本、德國 ESMC);(3) 反認知作戰全球領導——輸出 Cofacts、MyGoPen 經驗,與愛沙尼亞、芬蘭、烏克蘭結盟;(4) 全球公民與商業連結——次國家外交、議會外交、跨國公民社會。核心原則:臺灣的反擊力量來自「我們是誰」(民主、開放、自由),不是「我們做了什麼」(情報戰、滲透戰)。",
+    m7_counter: "反方論點:(1) 兩岸交流必要論——地方交流是兩岸和平潤滑劑,過度限制升高敵意;(2) 言論自由優先論——揭露登記制可能變相為政治審查;(3) 執法政治化憂慮——誰來認定代理人?標準誰來訂?(4) 老人歧視論——里長級老人赴中旅遊很多只是觀光,刑事化會傷及無辜;(5) 過度挑釁論——積極反擊升高戰爭風險,臺灣應低調;(6) 美國代理論——臺灣在替美國對抗中國,應避免被工具化;(7) 商業利益論——兩岸經貿仍緊密,反擊會傷及經濟。",
+    m7_evidence: "澳洲 FITS 自 2018 實施至 2025 已有 200+ 筆登記。美國 FARA 自 1938 運作,是「揭露而非禁言」的成功典範。臺灣 2020–2025 反滲透法起訴案件多集中於地方層級(里長、地方民代),印證地方層級為主要滲透點。香港 2019–2020 反送中、新疆議題:臺灣公民社會回應在國際間有顯著聲量。TSMC 美國亞利桑那廠、日本熊本廠:證明分散布局可同時鞏固國際盟友。",
+    m7_wrapup: "本模組立場:接受無法零滲透、目標降低滲透有效性。積極反擊不模仿 PRC 手段、依靠民主示範與不對稱存在。但反方擔憂同樣值得認真——尤其「執法政治化」與「言論自由」邊界。最終,如何平衡防禦過嚴(新麥卡錫主義)與防禦過鬆(香港化),是 2026 臺灣的核心政治難題,沒有完美解,只有不同的取捨。",
+    m7_terms: [
+      { front: "銳實力", back: "Sharp Power。介於軟實力與硬實力之間,以滲透、收買、操弄為手段的影響力。中國對外影響的主要工具。" },
+      { front: "代理人(滲透)", back: "Foreign Agent。受外國政府或政治勢力指示、委託、資助而從事政治活動的個人或組織。" },
+      { front: "FARA / FITS", back: "美國 1938 Foreign Agents Registration Act / 澳洲 2018 Foreign Influence Transparency Scheme。揭露登記制成功典範。" },
+      { front: "灰色地帶 / 銳實力分", back: "Grey Zone Operations。介於和平與戰爭之間的施壓手段:認知作戰、經貿制裁、招待里長、軍機繞臺等。" },
+      { front: "矽盾", back: "Silicon Shield。臺灣半導體產業在全球供應鏈不可替代地位,被認為構成嚇阻 PRC 武統的經濟性盾牌。" },
+      { front: "矽盾 2.0", back: "從單純依賴 TSMC 升級為半導體生態系與民主國家深度綁定(美 CHIPS Act、日熊本廠、德 ESMC)。" },
+      { front: "不對稱的積極存在", back: "Asymmetric Active Presence。不在軍事或經濟總量正面對抗,以民主示範、矽盾、認知戰經驗、公民連結創造槓桿。" },
+      { front: "Cofacts / MyGoPen", back: "臺灣開源事實查核工具。國際合作網路的重要輸出。" }
+    ],
+    m7_q: [
+      { q: "中國滲透手法演進三階段,2020 年代主要特徵是?", opts: ["傳統情報滲透","商業統戰","銳實力綜合滲透(網軍+代理人+地方包圍)","軍事對抗"], ans: _A2, exp: "2020s 銳實力綜合滲透:網軍、代理人、地方包圍並用,範圍最廣、最隱蔽。" },
+      { q: "防禦代理人的最大結構性弱點在?", opts: ["總統與中央政府","立法委員","村里長與地方派系","軍事將領"], ans: _A2, exp: "地方層級監察密度最低、選民資訊最不對稱、利益交換最隱蔽,中國只需投入相對少資源即可建立綿密代理人網路。" },
+      { q: "「揭露 ≠ 禁言」原則的核心精神是?", opts: ["禁止特定言論","強制透明而非審查內容","完全自由放任","刑事化所有外國接觸"], ans: _A1, exp: "FITS / FARA 模式:強制登記揭露資金與身分,但不禁止言論。核心是「讓選民知道誰為了誰說話」。" },
+      { q: "積極反擊四大策略支柱不包括?", opts: ["民主示範","矽盾 2.0","軍事對抗 PRC 本土","反認知作戰經驗輸出"], ans: _A2, exp: "本立場主張不模仿 PRC 手段、不軍事挑釁。四支柱:民主示範、矽盾、認知戰經驗、公民連結。" },
+      { q: "「我們是誰」vs「我們做了什麼」的核心區分?", opts: ["前者指存在價值、後者指具體行動","完全相同","後者更重要","前者不重要"], ans: _A0, exp: "本立場核心:臺灣反擊力量在存在本身(民主、開放、自由),一旦在手段上向 PRC 看齊就失去道德與外交優勢。" },
+      { q: "防禦過嚴的風險與防禦過鬆的風險分別是?", opts: ["新麥卡錫主義 vs 香港化","完全沒有風險","只有過嚴的風險","只有過鬆的風險"], ans: _A0, exp: "防禦過嚴→傷害民主自由(新麥卡錫主義);防禦過鬆→失去主權(香港化)。如何平衡是當前核心難題。" }
+    ],
+
+    // ============ M8 互動實驗室 ============
+    mlab_nav: "8. 互動實驗室",
+    mlab_title: "互動實驗室",
+    mlab_desc: "六個互動活動,幫助您將事實知識與規範性思辨結合,自行形成判斷。",
+    mlab_labs: [
+      { title: "🎭 三方視角換位:同一事件三種解讀", desc: "閱讀 2024 賴清德 520 演說,分別從 ROC、PRC、US 三方視角寫出該方對此事件的解讀。完成後比對你的解讀與本模組整理,看是否有偏向。" },
+      { title: "📜 條約解讀工作坊:一個介系詞 80 年", desc: "對照閱讀 1895 馬關條約 §2 與 1951 SFPT §2(b) 的英文原文。圈出兩條約對主權移轉的關鍵動詞與介系詞,並用自己的話解釋為何 to 的有無構成爭議核心。" },
+      { title: "🗺 時間軸重組:從事件回溯法理依據", desc: "給你 9 個歷史事件卡片(打亂順序),請依時間排序,並標明每個事件是「條約」「公告」「軍事命令」還是「政治宣言」。" },
+      { title: "⚖️ 立場光譜自測:你在哪個位置?", desc: "10 道情境題,例如:「中華民國憲法本文應該修改嗎?」「應否與 PRC 進行統一談判?」每題給 5 點立場供選,完成後得到你在統獨/兩岸/憲改三個構面上的位置。注意:本測驗不評斷對錯,僅幫助你了解自己的立場結構。" },
+      { title: "🔍 反方論點挑戰:你能為對方辯護嗎?", desc: "從 M6、M7 中任選一個本立場主張(例如:寧可修憲僵化),嘗試寫出最強的反方論證(150 字)。完成後與本模組「反方論點」對照。練習目標:理解對方不是因為愚蠢或惡意,而是基於不同的合理考量。" },
+      { title: "💬 公共討論工作坊:四個常見誤判", desc: "閱讀四段虛構的網路評論(例如把 Trump 一句口頭發言當成美國政策轉變、把馬英九言論用獨派標準評斷)。請逐一指出每段的誤判類型(用一方定義評另一方、混淆三層分析、把短期戰術誤為策略性轉變等),並寫出較準確的表述。" }
+    ],
+
+    // ============ M9 外部學習資源 ============
+    mres_nav: "9. 學習資源",
+    mres_title: "外部學習資源",
+    mres_desc: "進一步閱讀建議,涵蓋官方文件、學術研究、智庫分析、新聞報導四類。請以批判性閱讀態度使用,留意各來源的立場與限制。",
+
+    date: "Version 2026.5.17",
+    copyright: "For Educational Use Only",
+    architect_label: "Architect:",
+    architect_name: "Prof. Shihmin Lo",
+    architect_url: "https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo"
+  },
+
+
+  en: {
+    brand: "TSO",
+    title: "Geopolitical Evolution and ROC-Taiwan Sovereignty",
+    subtitle: "Three Actors, Historical Context, Normative Debate · 1943—2026",
+    nav_modules: "Modules", nav_prev: "← Previous", nav_next: "Next →", nav_home: "Home",
+    key_terms: "Key Terms", flip_prompt: "Tap to flip",
+    flip_status: "Read {read} / Shown {shown} / Total {total}",
+    flip_next: "Next", flip_retry: "Restart",
+    audio_read: "Audio Guide",
+    quiz_title: "Module Quiz",
+    quiz_status: "Correct {correct} / Answered {answered} / Total {total}",
+    quiz_next: "Next", quiz_retry: "Retry",
+    submit: "Submit", score: "Score", correct: "Correct", incorrect: "Incorrect", explanation: "Explanation",
+    overview_label: "Overview", highlights_label: "Highlights",
+    deep_dive_label: "Deep Dive", wrapup_label: "Wrap-up",
+    normative_warning_title: "⚠️ Notice: This Module is Normative Analysis",
+    normative_warning: "This module presents normative policy analysis, distinct from the factual integration in earlier modules. What follows is a reasoned position, not neutral analysis. Counter-arguments are attached. Please form your own judgement.",
+    counter_view_label: "⚖️ 反方論點 / Counter-argument",
+    position_label: "🎯 主要論點 / Main Position",
+    evidence_label: "📊 經驗證據 / Empirical Evidence",
+
+    analytics_title: "Learning Analytics",
+    analytics_desc: "Your learning data is stored locally in your browser; export to CSV for review.",
+    analytics_form_title: "Basic Information",
+    analytics_group: "Group", analytics_group_select: "Select",
+    analytics_dept: "Department", analytics_dept_ph: "e.g., IBS3",
+    analytics_id: "Student ID", analytics_id_ph: "e.g., 113212599",
+    analytics_name_en: "English Name", analytics_name_en_ph: "e.g., Shihmin Lo",
+    analytics_name_zh: "Chinese Name", analytics_name_zh_ph: "e.g., 王阿吉",
+    analytics_export_csv: "📥 Export CSV",
+    analytics_fill_required: "Complete the form to unlock export",
+    analytics_refresh_prompt: "Refresh saved records?",
+    group_options: ["G1","G2","G3","G4","G5","G6","G7","G8","G9","G10","G11","G12","Others"],
+    analytics_total_time: "Total Time", analytics_total_clicks: "Total Clicks",
+    analytics_overall_acc: "Overall Accuracy", analytics_card_usage: "Flashcard Usage",
+    analytics_module: "Module", analytics_time: "Time",
+    analytics_clicks: "Clicks", analytics_acc: "Accuracy",
+    analytics_correct_ans_total: "Correct / Answered / Total",
+    analytics_cards_read_total: "Read / Total",
+    analytics_no_data: "Not tested yet", analytics_sec: "s", analytics_times: "x",
+    analytics_progress_title: "Overall Progress",
+    analytics_progress_visited: "Visited", analytics_progress_not_visited: "Not visited",
+    analytics_progress_quiz_done: "Quiz done",
+    analytics_wp_title: "Weak-point Analysis & Recommendations",
+    analytics_wp_incorrect: "Wrong items:", analytics_wp_goto: "→ Review this module",
+    analytics_wp_allpass: "All tested modules above 75% accuracy — well done!",
+    analytics_wp_saved: "💾 Records auto-saved in your browser",
+    analytics_wp_clear: "🗑 Clear Records",
+    analytics_wp_clear_confirm: "Clear all learning records? This cannot be undone.",
+    analytics_wp_tts_intro: "Here is your weak-point analysis.",
+    analytics_wp_tts_module: "Module: {name}, accuracy {acc}%, recommended for review.",
+    analytics_wp_tts_allpass: "Congratulations — all tested modules above 75%.",
+
+    m0_nav: "0. Executive Summary",
+    m0_title: "Why Re-examine ROC-Taiwan Sovereignty?",
+    m0_intro: "\"Taiwan Independence\" is not a single concept. Within Taiwan, in Beijing, and in Washington, the term carries three completely different definitions — backed by three different sovereignty stances, three historical narratives, three sets of strategic interests. The same \"status quo\" reads as \"already sovereign, no need to re-declare\" to Taiwan's status-quo camp, as \"refusal of PRC rule, hence independence-leaning\" to Beijing, and as \"a delicate balance to keep from being unilaterally changed\" in Washington's discourse. This resource traces the dispute's historical-legal roots from the 1943 Cairo Declaration — particularly the critical 1951 San Francisco Peace Treaty with its recipient-less \"renounces\" — through Lai Ching-te's 2024 \"mutual non-subordination\" thesis, to the latest 2026 US-China dynamics. The first five modules are factual integration; the sixth and seventh enter normative debate, presenting policy choices citizens may face. Engage with openness, criticism, and self-formed judgement.",
+    m0_why: "Why This Matters",
+    m0_why_desc: "Cross-Strait issues are not just textbook chapters but daily political reality for every Taiwanese citizen. Understanding the three-actor differences is the starting point of meaningful public discussion.",
+    m0_modules: [
+      { num: "01", title: "Three Actors / 三方視角", desc: "How ROC, PRC, US define \"Taiwan Independence\" differently" },
+      { num: "02", title: "Historical Basis / 歷史法理", desc: "From Cairo Declaration to San Francisco Peace Treaty" },
+      { num: "03", title: "Status Evolution / 現狀演進", desc: "Comparison: 1949 / 1991 / 2024" },
+      { num: "04", title: "Current Dynamics / 當前實務", desc: "Lai Ching-te's discourse, PRC and US responses (2024–2026)" },
+      { num: "05", title: "Key Takeaways / 核心結論", desc: "Republic of China (Taiwan) as a compromise framework" },
+      { num: "06", title: "Constitutional Defence / 憲政防禦", desc: "Normative: Is the current framework enough?" },
+      { num: "07", title: "Infiltration & Response / 滲透與反擊", desc: "Normative: How to defend; how to actively counter?" }
+    ],
+    m0_stats: [
+      { val: "1943→2026", label: "時間範圍 / Time Span" },
+      { val: "3 Actors", label: "視角主體 / Perspectives" },
+      { val: "11", label: "關鍵文件 / Key Documents" },
+      { val: "§1–§13", label: "完整覆蓋 / Coverage" }
+    ],
+    m0_start: "Start Learning →",
+    m0_disclaimer_title: "📜 Notice",
+    m0_disclaimer: "This resource contains two distinct sections. M1–M5 are factual integration (treaties, political discourse, recent events). M6–M7 are normative debate (policy judgement, position analysis). The latter explicitly states its stance and includes counter-arguments. Use this material to form your own judgement, not as a doctrine to absorb.",
+
+    m1_nav: "1. Three Actors",
+    m1_title: "Three Definitions of \"Taiwan Independence\"",
+    m1_overview: "\"Taiwan Independence\" is not a fixed concept. Different political actors, based on different sovereignty stances, historical narratives, and strategic interests, construct different definitions of Taiwan's proper legal status.",
+    m1_highlights: [
+      "ROC (status-quo): \"Already sovereign, no need to re-declare\" — only founding a new Republic of Taiwan counts",
+      "PRC (Beijing): \"Any rejection of PRC sovereignty counts as independence\" — broadest definition",
+      "US (Washington): \"Avoid unilateral changes to the status quo\" — concerned with stability, not legal title",
+      "All three positions evolve over time"
+    ],
+    m1_p1: "The status-quo camp's argument rests on de facto sovereignty. Under the 1933 Montevideo Convention's four criteria — permanent population, defined territory, government, capacity to enter relations with other states — Taiwan meets all four. The mainstream status-quo argument: Taiwan is already a sovereign state and does not need to re-declare independence. This forms the \"Republic of China (Taiwan)\" line: retain the ROC name, reject PRC sovereignty claims, but acknowledge cultural-historical ties.",
+    m1_p2: "Beijing's argument has three layers: historical (Ming-Qing administration), wartime (Cairo, Potsdam pledges to return Taiwan), and successor (1949 PRC inheriting the international legal personality of China). Only the third has clear international-law standing, but requires that ROC had completed sovereign acquisition before 1949 — exactly the weakness the Undetermined Status thesis attacks. Beijing's definition of independence is the broadest: legal declaration of independence is the red line, but \"two-states theory\", cultural de-Sinification, and rejecting the 1992 consensus are all classified as different tiers of independence-leaning.",
+    m1_p3: "The US's core goal is not Strait stability itself, but avoiding being drawn into a Strait war, maintaining Western Pacific strategic balance, and protecting US alliance credibility. Strait stability is a means. Three legal pillars: 1979 Taiwan Relations Act (TRA), the Three Joint Communiqués (key word: acknowledge, not recognize), and the 1982 Six Assurances. This framework lets the US simultaneously support Taiwan's self-defence and avoid formally recognising its statehood — the legal shell of \"strategic ambiguity\".",
+    m1_wrapup: "The three-actor differences are not merely political positions but distinct conceptual worlds built on different historical narratives, legal foundations, and strategic interests. Only by understanding all three can citizens distinguish factual statements from political labels, Taiwan's sovereignty claims from Beijing's rhetorical traps, and US commitments from US real interests.",
+    m1_terms: [
+      { front: "de facto sovereignty", back: "Actual sovereign control — territory, people, government, external relations — regardless of recognition status." },
+      { front: "Montevideo Convention", back: "1933 Convention on Rights and Duties of States. Four state-criteria. The core legal tool of pro-independence and status-quo arguments." },
+      { front: "Strategic Ambiguity", back: "The core of US Taiwan policy: neither explicitly supporting Taiwan independence nor recognising it as a state, preserving strategic flexibility." },
+      { front: "acknowledge ≠ recognize", back: "The key wording in the Three Joint Communiqués: US 'acknowledges' the one-China policy but does not 'recognise' that Taiwan is part of China. One word, a world apart." },
+      { front: "Taiwan Relations Act", back: "1979 TRA. A US domestic law providing defensive arms to Taiwan and treating non-peaceful resolution as a 'grave concern'." },
+      { front: "Six Assurances", back: "1982 commitments to Taiwan: no end-date on arms sales, no amendment to TRA, no pressure to negotiate, etc." },
+      { front: "1992 Consensus", back: "An oral consensus from 1992 cross-Strait talks. The two sides interpret 'one China' very differently. Beijing and some Taiwanese parties affirm it; pro-independence camps reject its legal force." },
+      { front: "Republic of China (Taiwan)", back: "Official wording since Tsai Ing-wen's administration, integrating ROC constitutional continuity with Taiwanese subjectivity." }
+    ],
+    m1_q: [
+      { q: "Under the status-quo argument, the main legal basis for Taiwan not needing to re-declare independence is:", opts: ["Cairo Declaration","Montevideo Convention four criteria","Taiwan Relations Act","UN Charter"], ans: _A1, exp: "The status-quo camp relies on the 1933 Montevideo Convention's four criteria to argue Taiwan is already a sovereign state." },
+      { q: "The key English verb in the Three Joint Communiqués regarding 'one China' is:", opts: ["recognize","acknowledge","accept","endorse"], ans: _A1, exp: "The Three Communiqués use 'acknowledge' (not 'recognize'). This is the legal shell of strategic ambiguity." },
+      { q: "Beijing's broad definition of 'Taiwan independence' includes:", opts: ["Only legal declaration","Any rejection of PRC sovereignty","Only constitutional name change","Only an independence referendum"], ans: _A1, exp: "Beijing treats any rejection of PRC sovereignty as independence-leaning — the widest scope." },
+      { q: "The US's true core goal in Taiwan policy is:", opts: ["Taiwan's sovereign independence","Strait stability itself","Protecting US Asia-Pacific strategic interests","Promoting Cross-Strait unification"], ans: _A2, exp: "US core: its own strategic interests. Strait stability is the means, not the end." },
+      { q: "Which is NOT a feature of the 'Republic of China (Taiwan)' line?", opts: ["Retain ROC name","Sovereignty already established","Abolish ROC constitutional system","Reject PRC sovereignty claims"], ans: _A2, exp: "The line retains the ROC framework rather than abolishing it." },
+      { q: "The 1982 Six Assurances were promises to whom?", opts: ["PRC","Taiwan (ROC)","UN","Japan"], ans: _A1, exp: "The Six Assurances are commitments to Taiwan." }
+    ],
+
+    m2_nav: "2. Historical Basis",
+    m2_title: "From Cairo Declaration to San Francisco Peace Treaty",
+    m2_overview: "Today's sovereignty dispute is rooted in legal disputes over a chain of 1943–1952 documents. Understanding their treaty nature, signatories, and wording reveals each side's legal weaknesses.",
+    m2_highlights: [
+      "1943 Cairo Declaration: a press communiqué, unsigned — mainstream international law does not treat it as a treaty",
+      "1951 SFPT §2(b): Japan 'renounces' Taiwan's sovereignty but no recipient is specified",
+      "Compare 1895 Treaty of Shimonoseki 'cedes to Japan' (recipient) vs 1951 'renounces' (none)",
+      "1952 Treaty of Taipei reaffirms SFPT; Japan unilaterally voided it in 1972",
+      "Dulles 1954: 'Technical sovereignty over Formosa has never been settled.'"
+    ],
+    m2_p1: "The 1943 Cairo Declaration, issued by the US, UK, and ROC, stated that Manchuria, Taiwan, and the Pescadores would be 'restored to the Republic of China'. But the document's actual title is Press Communiqué, with no signatures. Under the Vienna Convention on the Law of Treaties §2, a treaty must be (a) written, (b) between states, and (c) intended to produce legal obligations. The Cairo Declaration lacks the third element — no signature, no ratification. Mainstream international legal scholarship (Japan, UK, and most of the Western academy) therefore concludes: the Cairo Declaration is not a treaty. It is a wartime statement of intent.",
+    m2_p2: "The 1951 SFPT is the document with real international-law force, signed by 49 states. Article 2(b) reads: 'Japan renounces all right, title and claim to Formosa and the Pescadores.' Analysis: 'renounces' is clear, but no 'to ...' recipient is named. Compare 1895 Treaty of Shimonoseki: 'China cedes to Japan in perpetuity...' — with a clear recipient. The presence or absence of one preposition 'to' is the source of an 80-year discourse war.",
+    m2_p3: "Why were both ROC and PRC excluded from SFPT? After the 1950 Korean War the US shifted on China representation; the UK had recognised the PRC (Jan 1950) but the US still recognised the ROC. The compromise: neither China was invited. Japan instead signed the 1952 Treaty of Taipei with the ROC. But after Japan-PRC normalisation in 1972, Japan unilaterally declared the Treaty of Taipei void. Japanese PM Ikeda Hayato's 1964 Diet response stated explicitly: by the text of SFPT, Taiwan does not belong to the ROC; ROC's authority in Taiwan is 'transitional administrative power'.",
+    m2_wrapup: "The historical legal context shows each side's claims have weaknesses. PRC must first prove ROC obtained Taiwan sovereignty before it can claim succession — but SFPT does not support that premise. Traditional ROC reliance on Cairo and Potsdam is rejected by most international legal scholars. Pro-independence and status-quo claims based on SFPT lack clear recognition. No side holds absolute legal high ground — this is the root of the Strait problem's complexity.",
+    m2_terms: [
+      { front: "Cairo Declaration 1943", back: "US-UK-ROC declaration that Taiwan would be returned to the ROC. Actually a Press Communiqué; unsigned by all three." },
+      { front: "Potsdam Proclamation 1945", back: "Reaffirms Cairo terms. Still a proclamation, not a treaty." },
+      { front: "General Order No. 1", back: "MacArthur's order of 1945.9.2 directing Japanese forces in the China theatre to surrender to Chiang Kai-shek. An Allied military order." },
+      { front: "SFPT §2(b)", back: "1951 San Francisco Peace Treaty Article 2(b): 'Japan renounces all right, title and claim to Formosa and the Pescadores.' Key feature: no recipient." },
+      { front: "Treaty of Taipei 1952", back: "Japan-ROC bilateral treaty. Reaffirms SFPT but still names no sovereignty recipient. Japan unilaterally voided it in 1972." },
+      { front: "Theory of Undetermined Status", back: "Stems from SFPT's silence on Taiwan's destiny. Truman 1950, Dulles 1954, Ikeda 1964 all spoke to this." },
+      { front: "Vienna Convention §2", back: "Vienna Convention on the Law of Treaties §2. Three criteria of a treaty: written, between states, intended to be legally binding. Cairo fails the third." },
+      { front: "State Succession", back: "International-law theory that a new state inherits its predecessor's rights. PRC's main claim — its weakest point being whether ROC had completed sovereign acquisition." }
+    ],
+    m2_q: [
+      { q: "Under the Vienna Convention on the Law of Treaties §2, which is NOT a criterion of a treaty?", opts: ["Written form","Between states","Political-propaganda purpose","Intended to produce legal obligations"], ans: _A2, exp: "The three criteria are written form, between states, and binding intent. Propaganda purpose is not a criterion." },
+      { q: "The key feature of SFPT §2(b) is:", opts: ["Names ROC as recipient","Japan renounces but no recipient","Signed only by Japan and ROC","UN trusteeship"], ans: _A1, exp: "SFPT §2(b) clearly uses 'renounces' but specifies no 'to' recipient. The textual basis of the Undetermined Status thesis." },
+      { q: "The key wording difference between 1895 Shimonoseki and 1951 SFPT:", opts: ["1895 'cedes to Japan' (recipient); 1951 'renounces' (no recipient)","Identical wording","SFPT more clearly names China","1895 names no recipient"], ans: _A0, exp: "1895: clear recipient (Japan). 1951: no recipient. The absence of one preposition 'to' lies at the core of the sovereignty dispute." },
+      { q: "Why were both ROC and PRC excluded from the SFPT?", opts: ["Both rejected SFPT","UK-US divergence on China representation after 1950 Korean War","Soviet objection","Japanese refusal","UN resolution"], ans: _A1, exp: "UK recognised the PRC in Jan 1950, US still recognised the ROC. Compromise: invite neither China." },
+      { q: "Ikeda Hayato's 1964 statement on ROC authority in Taiwan was:", opts: ["Full sovereignty","Transitional administrative power","UN trusteeship","Military occupation"], ans: _A1, exp: "Ikeda: by SFPT text, Taiwan does not belong to ROC; ROC's authority is 'transitional administrative power'." },
+      { q: "The biggest legal weakness of PRC's state-succession argument is:", opts: ["Lacks historical basis","Must first prove ROC obtained Taiwan sovereignty before 1949","UN non-recognition","US opposition"], ans: _A1, exp: "Succession requires the predecessor to have held the right. SFPT does not support ROC's full sovereign acquisition before 1949." }
+    ],
+
+    m3_nav: "3. Status Evolution",
+    m3_title: "Three-Period Comparison: 1949 / 1991 / 2024",
+    m3_overview: "ROC's political position in Taiwan went through three major transitions: 1949 civil war's end, 1991 ending of Mobilisation Period, 2024 Lai Ching-te's new phase. Each redefines the 'status quo'.",
+    m3_highlights: [
+      "1949: ROC claimed all-China representation; broad international recognition",
+      "1991: End of Mobilisation Period; ROC stopped contesting China seat",
+      "2024: Mutual non-subordination; sovereignty effectively limited to TPKM",
+      "The 'status quo' has always been evolving, never static",
+      "De facto sovereignty keeps strengthening; legal status remains unresolved"
+    ],
+    m3_p1: "Pre-1949, the ROC constitution covered 'all China' under 'inherent territory'. After Chiang's relocation to Taiwan, the main constitution text was unchanged, but Temporary Provisions during the Period of National Mobilization for Suppression of the Communist Rebellion effectively initiated authoritarian rule. Internationally, the ROC held the China seat on the UN Security Council and was recognised by most states. The 'status quo' of this period was a temporary anti-Communist arrangement; in theory, Taiwan governance was provisional.",
+    m3_p2: "1991 was the decisive watershed. Under Lee Teng-hui, the Mobilisation Period Temporary Provisions were terminated and the first constitutional amendments began. The meaning was not only democratisation but ROC's tacit abandonment of the China-representation claim — the constitution recognised PRC's effective rule over the mainland. From this point, ROC's effective territory officially shrank to 'Taiwan, Penghu, Kinmen, Matsu' (Amendment language: 'free area'). This is the legal starting point of ROC Taiwanization.",
+    m3_p3: "2024 marked a new phase with Lai Ching-te's inauguration. His speech stated explicitly: 'The Republic of China and the People's Republic of China are not subordinate to each other.' Tsai had used similar language, but Lai further linked it to 'Taiwan Independence'. Beijing labelled it 'New Two-States Theory', triggering the Joint Sword-2024A and 2024B drills. In March 2025 Lai formally designated PRC as a 'hostile foreign force', proposing 17 strategies. The defining feature of this phase: no constitutional change, but presidential discourse continuously expanding the political meaning of de facto sovereignty.",
+    m3_wrapup: "The three-period comparison shows 'status quo' is a dynamic concept. 1949's status quo was anti-Communism; 1991's was democratisation + tacit division; 2024's is discursive expansion of de facto sovereignty. The four words 'maintain the status quo' mean drastically different things in different eras. Understanding this helps assess whether the Lai line is 'factual statement' or 'substantive change' — the main interpretive battleground between domestic camps and across the Strait.",
+    m3_terms: [
+      { front: "Temporary Provisions / Mobilisation Period", back: "1948–1991 special law freezing parts of the main constitution. Its termination signalled ROC ceasing to seek China representation by military means." },
+      { front: "End of Mobilisation Period", back: "Announced by Lee Teng-hui in 1991. Meaning: democratisation begins + tacit Cross-Strait division." },
+      { front: "Free Area", back: "Amendment language indicating ROC's effective territory (Taiwan, Penghu, Kinmen, Matsu). Legal recognition of substantive separation from the Mainland Area." },
+      { front: "ROC Taiwanization", back: "Long-term trend post-1991: indigenisation, democratisation, contraction of effective territory under the ROC framework." },
+      { front: "Mutual Non-Subordination", back: "Discourse used by Tsai, deepened by Lai: ROC and PRC are not subordinate to each other. Beijing labels this 'New Two-States Theory'." },
+      { front: "Hostile Foreign Force", back: "March 2025 Lai administration's formal designation of PRC, with 17 accompanying strategies. Marks a new phase in Cross-Strait relations." },
+      { front: "De Facto Sovereignty Expansion", back: "Without amending the constitution, the president's discourse, governance practice, and international engagement gradually expand the political meaning of Taiwan's sovereignty." },
+      { front: "Joint Sword Drill", back: "PRC's military response to Lai's discourse. 2024A (May), 2024B (October) — two waves of encirclement drills." }
+    ],
+    m3_q: [
+      { q: "The main constitutional significance of the 1991 End of Mobilisation Period was:", opts: ["Reunifying all China","Democratisation + tacit Cross-Strait division","Abolishing the ROC constitution","Establishing diplomatic ties with PRC"], ans: _A1, exp: "Ending Mobilisation Period initiated democratisation and signalled ROC stopping to pursue China representation by military means." },
+      { q: "What does 'Free Area' refer to in the Amendments?", opts: ["All China","Taiwan, Penghu, Kinmen, Matsu","Only Taiwan proper","Overseas Chinese areas"], ans: _A1, exp: "The Amendments use 'Free Area' to denote ROC's effective territory, paired with 'Mainland Area'." },
+      { q: "The core feature of ROC Taiwanization is:", opts: ["Retain ROC name but indigenise, democratise, and contract substantively","Abolish ROC and rename as Republic of Taiwan","Merge with PRC","Return to pre-1949 system"], ans: _A0, exp: "ROC Taiwanization is the long-term post-1991 trend: keep the name; transform the system, democracy, and scope." },
+      { q: "In March 2025 the Lai administration formally designated PRC as:", opts: ["Enemy state","Hostile foreign force","Friendly state","Neutral state"], ans: _A1, exp: "March 2025: PRC formally designated as 'hostile foreign force', with 17 strategies." },
+      { q: "The defining feature of Lai's 2024 discourse:", opts: ["Amending the constitution","Presidential discourse expanding the political meaning of de facto sovereignty","Declaring Taiwan independence","Reunification negotiations with PRC"], ans: _A1, exp: "Lai's hallmark: no constitutional change, but discourse continuously expanding de facto sovereignty's political meaning." },
+      { q: "The nature of the Joint Sword-2024A and 2024B drills:", opts: ["Taiwan drills","US-China joint drills","PRC military responses to the Lai line (encirclement drills)","UN peacekeeping"], ans: _A2, exp: "Joint Sword is PRC's military response to Lai. 2024A after the May inauguration; 2024B after the October Double-10 speech." }
+    ],
+
+    m4_nav: "4. Current Dynamics",
+    m4_title: "Lai's Line, PRC and US Responses (2024–2026)",
+    m4_overview: "Understanding current dynamics requires distinguishing three levels: Taiwan's discourse expansion, Beijing's escalating counter-measures, and the US's multi-layered response. Conflating these three leads to misreading.",
+    m4_highlights: [
+      "Lai's discourse: from May 2024 mutual non-subordination to March 2025 'hostile foreign force' 17 strategies",
+      "PRC counter-measures: Joint Sword-2024A/B drills, rhetoric escalation",
+      "US response must be parsed in three layers: official policy, short-term tactics, think-tank commentary",
+      "Trump second-term short-term tactical levers have precedent from 2019",
+      "'Strategic ambiguity under pressure' remains primarily a think-tank concern"
+    ],
+    m4_p1: "Lai's discourse has a clear timeline: Dec 2023 presidential debate first stating 'mutual non-subordination — that is the definition of Taiwan Independence'; May 20, 2024 inauguration speech reaffirming it; Oct 2024 Double-10 speech labelled by Beijing as 'New Two-States Theory'; Mar 13, 2025 formal designation of PRC as 'hostile foreign force' with 17 strategies; May 2025 anniversary speech read by observers as a cool-down. The defining feature throughout: without constitutional change, presidential discourse continuously expands the political meaning of de facto sovereignty.",
+    m4_p2: "Beijing's counter-measures follow a red-line tiering. For Lai's May 20 speech: Joint Sword-2024A (May 23-24); for Oct Double-10: Joint Sword-2024B; from 2025 the rhetoric escalates from 'Taiwan independence elements' to 'Cross-Strait peace destroyers' and 'Strait crisis creators'. Beijing's operational logic: no force unless the red line (legal declaration) is crossed, but persistent pressure via grey-zone tools (economic sanctions, cognitive warfare, military flights, hosting village heads).",
+    m4_p3: "US response must be parsed in three layers. Layer A (official policy: NSS, TRA, arms-sales routine) has not explicitly targeted the Lai line. Layer B (short-term tactics) shows 2025-26 leverage moves: cancelling Min. Koo's DC visit, delaying Lai's NY transit, arms-sales delays — but with 2019 Trump-1 precedent (F-16 delay during US-China trade talks), not a new pattern. Layer C (think tanks: Brookings, GTI, CSIS) is where concern is concentrated. Conflating these layers — e.g., reading a single Trump May 2026 Fox News remark as 'the clearest official signal' — confuses Layer B for Layer A.",
+    m4_wrapup: "The structural meaning of 2024–2026 dynamics: the Lai line consolidates domestic localist support but faces minority-government legislative resistance; for PRC, it triggers two waves of drills and rhetoric escalation; for the US, it produces multi-layered complex responses. As of mid-2026, the core judgement is: 'US strategic ambiguity under pressure to clarify' remains primarily a think-tank-level concern, not an established official position. Misreading short-term tactical operations as strategic pivots is the most common error.",
+    m4_terms: [
+      { front: "Mutual Non-Subordination", back: "Used by Tsai, deepened by Lai. Beijing labels as 'New Two-States Theory'." },
+      { front: "New Two-States Theory", back: "Beijing's label for Lai's mutual non-subordination discourse. Traced to Lee Teng-hui's 1999 two-states theory." },
+      { front: "Hostile Foreign Force", back: "March 2025 Lai administration's formal designation of PRC, with 17 strategies." },
+      { front: "Joint Sword-2024A/B", back: "PRC's two encirclement drills: May 2024 after Lai's inauguration; Oct 2024 after the Double-10 speech." },
+      { front: "Grey Zone", back: "Pressure tools between peace and war: military flights, economic sanctions, cognitive warfare, hosting village heads, etc." },
+      { front: "Layer A/B/C Analysis", back: "Framework for parsing US response: A official policy, B short-term tactics, C think-tank commentary. Conflating leads to misjudgement." },
+      { front: "Strategic Ambiguity under Pressure", back: "When Strait discourse keeps heating up, the US 'support Taiwan + suppress legal independence' dual stance faces pressure to clarify." },
+      { front: "Trump-1 2019 Precedent", back: "Trump's first term delayed F-16 sales to Taiwan to facilitate US-China trade talks; talks collapsed and sales resumed. Not a new pattern in Trump-2." }
+    ],
+    m4_q: [
+      { q: "Lai first stated 'mutual non-subordination, that is the definition of Taiwan Independence' on:", opts: ["May 2024 inauguration","Dec 2023 presidential debate","March 2025 hostile foreign force declaration","Oct 2024 Double-10 speech"], ans: _A1, exp: "Dec 2023 debate, first explicit statement; May 2024 inauguration, restatement." },
+      { q: "PRC's military response to Lai's May 20 inauguration was:", opts: ["Joint Sword-2024A encirclement drill","DF missile test","Strait blockade","Naval landing exercise"], ans: _A0, exp: "Joint Sword-2024A launched May 23-24, a direct response to the May 20 speech." },
+      { q: "Among the three layers of US response, which concentrates the most concern?", opts: ["Layer A official policy","Layer B short-term tactics","Layer C think-tank commentary","Evenly distributed"], ans: _A2, exp: "Think tanks (Brookings, GTI, CSIS) are where concern concentrates. Official policy has not explicitly targeted the Lai line." },
+      { q: "Trump-2 leverage moves on Taiwan have historical precedent in:", opts: ["No precedent","Trump-1 2019 arms-sale delays during trade talks","2008 financial crisis","2016 election"], ans: _A1, exp: "Trump-1 2019 delayed F-16 sales for trade talks; talks collapsed, sales resumed. Not a new pattern." },
+      { q: "The most common error in 'three-layer conflation' is:", opts: ["Reading official policy as think-tank","Reading think-tank as official policy","Reading short-term tactics as strategic pivots","Both B and C"], ans: _A3, exp: "Two typical errors: reading think-tank concerns as official statements; reading short-term tactical moves as strategic pivots." },
+      { q: "The number of strategies accompanying the March 2025 'hostile foreign force' designation:", opts: ["10","17","21","30"], ans: _A1, exp: "17 strategies covering national security, media, cognitive warfare, etc." }
+    ],
+
+    m5_nav: "5. Key Takeaways",
+    m5_title: "Republic of China (Taiwan) as a Compromise Framework",
+    m5_overview: "Drawing together the prior four modules: 'Taiwan Independence' has no single definition; ROC (Taiwan) functions as a compromise framework; the US prefers 'status-quo ROC'; discussion must separate three layers of analysis.",
+    m5_highlights: [
+      "'Taiwan Independence' is not one definition — three actors interpret it differently",
+      "'Republic of China (Taiwan)' is the most workable current political balance",
+      "The US most accepts 'Taiwan self-government under the ROC framework'",
+      "Strait discussion must separate historical-legal, political-discursive, policy-action layers",
+      "The three layers are often conflated, leading to misjudgement"
+    ],
+    m5_p1: "First takeaway: 'Taiwan Independence' is not one definition. The status-quo camp says only founding a new Republic of Taiwan counts; Beijing says any rejection of PRC sovereignty counts; the US asks whether the status quo is being unilaterally changed. Three definitions on three different philosophies of sovereignty, historical narratives, and strategic interests. A common error in public discussion is using one side's definition to judge another's actions — e.g., judging Lai by Beijing's definition or Ma Ying-jeou by pro-independence definitions — which dooms dialogue.",
+    m5_p2: "Second: ROC (Taiwan) as compromise. It combines Taiwanese democratic legitimacy, ROC constitutional continuity, de facto self-rule, and absence of formal legal severance. For Taiwan, it integrates the majority of the unification-independence spectrum; for PRC, it preserves a buffer of 'no legal independence yet'; for the US, it matches strategic ambiguity. The framework satisfies no one fully — pro-independence finds it too conservative, deep-blues too localist, Beijing reads it as gradual independence — but it is the most workable current balance.",
+    m5_p3: "Third: the three-layer framework. Strait analysis must distinguish historical-legal (treaty force, succession, undetermined status), political-discursive (mutual non-subordination, New Two-States, 1992 Consensus), and policy-action (arms sales, drills, diplomatic moves). Each layer has different logic, different drivers, different responses. Misreading legal as political, political as policy, or policy as commentary all produce serious misjudgement.",
+    m5_wrapup: "Core message of the first five modules: understanding Strait issues requires not a single position but respect for complexity — respect for history, for legal frames, for each actor's legitimacy, for one's own judgement limits. On that basis, citizens can have meaningful policy discussion. The next two modules enter normative debate with concrete policy options, but readers should retain space to form their own judgement.",
+    m5_terms: [
+      { front: "Compromise Framework", back: "ROC (Taiwan) integrating democratic legitimacy, ROC continuity, de facto self-rule, and absence of formal severance — the current Strait balance." },
+      { front: "Three-Layer Framework", back: "Historical-legal, political-discursive, policy-action layers — each with its own logic and response." },
+      { front: "Status-quo ROC", back: "Taiwan self-government under the ROC framework — the form most acceptable to the US." },
+      { front: "Strategic Ambiguity Internal Consistency", back: "Internal tension in the US dual stance (support Taiwan + suppress legal independence) — a discursive weakness." },
+      { front: "ROC Weakness", back: "Traditional ROC reliance on Cairo and Potsdam is rejected by most international legal scholarship." },
+      { front: "PRC Weakness", back: "State-succession requires ROC to have completed sovereign acquisition — SFPT does not support this premise." },
+      { front: "Pro-independence Weakness", back: "Claiming undetermined status or already independent via SFPT but lacking clear international recognition." },
+      { front: "Common Misjudgement Types", back: "Three frequent errors: judging one side by another's definition; conflating three layers; reading short-term tactics as strategic pivots." }
+    ],
+    m5_q: [
+      { q: "Which is NOT one of the four elements of the 'ROC (Taiwan)' compromise framework?", opts: ["Democratic legitimacy","ROC constitutional continuity","Completed unification with PRC","Absence of formal legal severance"], ans: _A2, exp: "The framework integrates democratic legitimacy, ROC continuity, de facto self-rule, and no formal severance. Unification is not part of it." },
+      { q: "Which is NOT a layer in the three-layer analysis?", opts: ["Historical-legal","Political-discursive","Economic-trade","Policy-action"], ans: _A2, exp: "The three layers are historical-legal, political-discursive, policy-action. Economic-trade is a separate domain." },
+      { q: "The form of the Strait situation the US is most willing to accept:", opts: ["Taiwan's legal independence","Taiwan self-government under the ROC framework","PRC armed unification","UN trusteeship"], ans: _A1, exp: "The US prefers status-quo ROC, provided Taiwan does not push legal change and PRC does not attack." },
+      { q: "Each side has legal weaknesses. PRC's largest:", opts: ["No historical basis","State-succession requires ROC to have first completed sovereign acquisition","UN non-recognition","No military force"], ans: _A1, exp: "Succession requires ROC to have held the right; SFPT does not support that premise." },
+      { q: "Within the three-layer framework, Lai's 2024 'mutual non-subordination' belongs to:", opts: ["Historical-legal","Political-discursive","Policy-action","All three"], ans: _A1, exp: "Mutual non-subordination is presidential discourse — the political-discursive layer." },
+      { q: "Common errors in public discussion include:", opts: ["Using one side's definition to judge another","Conflating the three layers","Reading short-term tactics as strategic pivots","All of the above"], ans: _A3, exp: "All three errors are common and often co-occur." }
+    ],
+
+    m6_nav: "6. Constitutional Defence",
+    m6_title: "Constitutional Defence: Is the Current Framework Enough?",
+    m6_normative: true,
+    m6_overview: "This module shifts from factual integration to normative debate. Question: is the current constitution + amendments sufficient to defend the status quo? If amendments are needed, where to start? The module presents a reasoned position and counter-arguments — readers form their own judgement.",
+    m6_highlights: [
+      "Structural defence (framework safeguards): ✅ in place",
+      "Procedural defence (enforcement mechanisms): ⚠️ partial",
+      "Substantive defence (social resilience): ❌ severely lacking",
+      "Amendment threshold of 9.62 million approval votes effectively freezes amendment",
+      "Prefer statutory amendment over constitutional amendment"
+    ],
+    m6_position: "Current constitution + amendments already provide structural defence, but gaps remain in procedural and substantive defence. Constitutional architecture is the walls and beams — sturdy; but the door locks, alarms, and resident vigilance — the software defences — lag far behind.",
+    m6_p1: "Current framework inventory: territorial change requires high thresholds (Amendments §4-V); constitutional amendment requires high thresholds (1/4 LY proposal, 3/4 attendance, 3/4 decision + referendum approval over half the electorate); presidential direct election; constitutional review by Grand Justices. Most critically, J.Y. Interpretation 499 (2000): the Grand Justices explicitly held that the 'free democratic constitutional order' cannot be amended — not even by the amendment authority. This established 'amendment cannot destroy the constitution' as legal doctrine. Three-layer evaluation: structural defence is in place; procedural defence (Anti-Infiltration Act, Five National Security Acts) is enacted but enforcement capacity is limited; substantive defence (media, cognitive warfare, generational division, local factions) is severely lacking.",
+    m6_p2: "If amendments are pursued, follow the principle 'statutory first, constitutional cautiously'. The amendment threshold of 9.62 million approval votes — higher than any winning presidential vote total — effectively freezes amendment. Since the 7th Amendment in 2005, only one attempt: 2022 18-year-old voting rights, failing with 5.64 million / 9.62 million. Recommended priority: first wave low risk (re-running 18-year-old rights, absentee voting); second wave medium (referendum-election pairing, Grand Justice nomination thresholds); third wave high (lowering the amendment threshold — enables both well-intentioned and potentially pro-PRC amendments); absolutely off-limits (national name, flag, territorial scope).",
+    m6_p3: "The two-edged nature of 'lowering the amendment threshold' deserves special attention. Incentive: the current threshold makes all amendments effectively fail; the constitution becomes rigid. Risk: a lower threshold also lowers the bar for future 'pro-PRC majority amendments'. Under current conditions — sustained PRC pressure, severe cognitive warfare, visible social fragmentation — this position holds: amendment rigidity is itself a source of stability. Better rigid than risky — this is a value-laden judgement based on a commitment to democratic defence, not a neutral analysis.",
+    m6_counter: "Counter-arguments deserve serious consideration. (1) Over-vigilance critique: the current framework is already among the world's strictest; further reinforcement would harm democratic freedoms (Ma Ying-jeou position). (2) Amendment necessity: the main constitution still says ROC territory follows its 'inherent boundaries' (§4) — a major divergence from reality; correct naming should match substance. (3) Constitutional stability: frequent amendment discussion itself destabilises. (4) Majoritarian critique: ultra-high thresholds violate majority rule; minorities can permanently hold the constitution hostage. (5) Enforcement bias critique: critics argue the current Anti-Infiltration Act is enforced selectively for political reasons.",
+    m6_evidence: "The 2022 18-year-old voting amendment failed with 5.64 million / 9.62 million — proving the threshold is extremely high and constitutes strong protection against undesirable amendments. The Anti-Infiltration Act, in force since 2020, had produced about 10 indictments by 2025, most still pending final judgement. V-Dem data: Taiwan is among the world's most heavily targeted by foreign disinformation attacks. J.Y. Interpretation 499 (2000) established that the free democratic constitutional order cannot be amended.",
+    m6_wrapup: "Normative debate has no objectively correct answer. This module's position: structurally enough, substantively insufficient, better rigid than risky. But counter-arguments are equally reasonable — especially 'amendment thresholds violate majority democracy', which deserves serious thought. Readers should retain space for their own judgement rather than treating any module's conclusions as standard answers.",
+    m6_terms: [
+      { front: "J.Y. Interpretation 499", back: "2000 ruling that the 'free democratic constitutional order' cannot be amended — establishing 'amendment cannot destroy the constitution' as doctrine." },
+      { front: "9.62-million Amendment Threshold", back: "Amendments §12 procedure: 1/4 LY proposal, 3/4 attendance, 3/4 decision + referendum approval over half the electorate (~9.62M)." },
+      { front: "Structural vs Procedural vs Substantive Defence", back: "Three-layer framework. Structural = constitutional architecture; procedural = Anti-Infiltration Act, National Security Acts; substantive = media environment, social resilience." },
+      { front: "Anti-Infiltration Act 2020", back: "ROC 2020 enacted. 'One condition, five behaviours': directed by hostile force to make political donations, campaign aid, lobbying, disrupt assembly, spread disinformation." },
+      { front: "Five National Security Acts 2019", back: "Cross-Strait Relations Act, Criminal Code, Classified Information Protection Act, etc. amendment package. Covers cross-Strait agreement oversight, retired-general regulation, expanded foreign-aggression provisions." },
+      { front: "Foreign Influence Transparency Law", back: "Foreign Influence Transparency Scheme concept. Registration-based disclosure of agents — Australia FITS, US FARA. 2019 draft was shelved." },
+      { front: "Two-Edged Nature of Lowering Threshold", back: "Lower threshold enables both well-intentioned amendments (18-year-old rights) and potential pro-PRC amendments. Under current conditions, rigidity preferred." },
+      { front: "Normative vs Descriptive", back: "Normative = 'ought' (policy judgement); Descriptive = 'what is' (factual integration). This module is normative." }
+    ],
+    m6_q: [
+      { q: "The key meaning of J.Y. Interpretation 499 is:", opts: ["Allow abolishing the ROC","Free democratic constitutional order cannot be amended","Set the amendment threshold","Set presidential election rules"], ans: _A1, exp: "Interpretation 499 establishes that not even the amendment authority can alter the free democratic constitutional order." },
+      { q: "The valid-yes threshold in a constitutional referendum is:", opts: ["Over half of voters","Over half of the electorate (~9.62M)","Over 10 million","Majority of attendees"], ans: _A1, exp: "Amendments §12: valid-yes votes must exceed half of the electorate, about 9.62 million." },
+      { q: "Among the three layers of defence, the one severely lacking is:", opts: ["Structural","Procedural","Substantive","All sufficient"], ans: _A2, exp: "Structural is in place; procedural partial; substantive (media environment, social resilience, cognitive warfare defence) severely lacking." },
+      { q: "The main reason this position advocates 'statutory first, constitutional cautiously':", opts: ["Amendment procedure is simple","Statutory amendment has lower cost and resistance","Amendment is unimportant","The constitution should not be amended"], ans: _A1, exp: "Statutory amendment needs only a legislative majority. Constitutional amendment needs ~9.62M referendum votes. Statutory amendment can achieve comparable function." },
+      { q: "The greatest risk of lowering the amendment threshold:", opts: ["No risk at all","Also makes pro-PRC majority amendments easier","Unconstitutional","Technical difficulty"], ans: _A1, exp: "Two-edged: enables well-intentioned amendments but also potentially harmful ones. This position prefers rigidity." },
+      { q: "The key difference between normative policy analysis and descriptive factual integration:", opts: ["The former asks 'ought', the latter asks 'is'","The former is more objective","The latter must have a stance","They are identical"], ans: _A0, exp: "Normative = ought (policy judgement); descriptive = is (factual integration). This module is the former." }
+    ],
+
+    m7_nav: "7. Infiltration & Response",
+    m7_title: "Agent-Infiltration Defence and Active Counter-Measures",
+    m7_normative: true,
+    m7_overview: "Two normative questions: facing China's strategy of controlling the LY and local representatives via agents, how to defend? How can Taiwan actively counter? Again, a reasoned position with counter-arguments.",
+    m7_highlights: [
+      "China's infiltration has shifted from direct intelligence to buying influence (sharp power)",
+      "Three-layer defence: disclosure + restriction + education",
+      "The largest gap is at the local level (village heads, local factions)",
+      "Active counter should follow 'asymmetric active presence'",
+      "Do not confront in military or economic gross terms"
+    ],
+    m7_position: "Criminal prosecution alone cannot address agent infiltration. A disclosure → restriction → education three-layer system is needed, accepting that zero infiltration is impossible — the goal is reducing effectiveness. Active counter should pivot from passive defence to asymmetric active presence, using four levers: democratic showcase, silicon shield, cognitive-warfare expertise, civic ties.",
+    m7_p1: "China's infiltration evolved in three phases: 1990s–2000s traditional intelligence (spy cases); 2010s commercial united front (cross-Strait exchanges); 2020s+ sharp power comprehensive (cybertroops + agents + local encirclement). Current main channels: village-head tour treats, agent candidacy, fake polling, web-media/cybertroops, hometown association / religious / cultural groups, party funding. The largest structural weakness is at the local level — village heads, local councils, religious/hometown groups — lowest oversight, highest information asymmetry, most concealable transactions. Central level is comparatively easier to defend.",
+    m7_p2: "Three-layer defence system. Layer 1 Disclosure (learning from Australia FITS, US FARA) — mandatory registration as foreign agent, public funding disclosure. Core principle: 'disclosure ≠ censorship' — let voters know who speaks for whom. Layer 2 Restriction — Anti-Infiltration Act, Five National Security Acts, Political Donations Act, Political Parties Act all exist; enforcement capacity must be strengthened. Layer 3 Education — media literacy, civic education, independent fact-checking, cross-ethnic dialogue. Of the three, substantive defence is weakest and most critical.",
+    m7_p3: "Four pillars of active counter. (1) Democratic showcase — Taiwan as Chinese-language democracy is itself the most direct rebuttal of the PRC model; the PRC cannot replicate it. (2) Silicon Shield 2.0 — semiconductor chains embedded with global democracies (Arizona, Kumamoto, ESMC Dresden). (3) Counter-cognitive-warfare global leadership — exporting Cofacts and MyGoPen experience, allying with Estonia, Finland, Ukraine. (4) Global civic and commercial ties — sub-national diplomacy, parliamentary diplomacy, transnational civil society. Core principle: Taiwan's counter-power comes from 'who we are' (democracy, openness, freedom), not 'what we do' (intelligence ops, infiltration). The moment Taiwan mirrors PRC methods, it forfeits moral and diplomatic advantage.",
+    m7_counter: "Counter-arguments. (1) Necessary cross-Strait exchange: local exchanges are peace lubricant; excessive restriction escalates hostility. (2) Free-speech priority: registration-disclosure can become political censorship. (3) Enforcement-politicisation worry: who defines an 'agent'? Who sets the standard? (4) Anti-elderly discrimination: many village heads tour the mainland purely for sightseeing; criminalisation harms the innocent. (5) Over-provocation: active counter raises war risk; Taiwan should keep a low profile. (6) US-proxy critique: Taiwan is fighting China on America's behalf and should avoid being instrumentalised. (7) Commercial interest: Cross-Strait trade remains close; counter-measures harm the economy.",
+    m7_evidence: "Australia FITS, in force since 2018, has 200+ registrations by 2025. US FARA, in operation since 1938, is the model of 'disclosure rather than prohibition'. Taiwan's 2020–2025 Anti-Infiltration Act prosecutions concentrate at the local level (village heads, local representatives), confirming the local level as the primary infiltration vector. Hong Kong 2019–2020 anti-extradition movement and Xinjiang issues: Taiwan civil society's response had notable international resonance. TSMC's Arizona and Kumamoto fabs: evidence that distributed deployment can simultaneously consolidate international allies.",
+    m7_wrapup: "This module's position: accept that zero infiltration is impossible; target effectiveness reduction. Active counter does not mirror PRC methods; it depends on democratic showcase and asymmetric presence. But counter-concerns are also serious — especially the boundaries of 'enforcement politicisation' and 'free speech'. Ultimately, how to balance over-defence (new McCarthyism) and under-defence (Hong-Kong-isation) is Taiwan's core political dilemma of 2026 — no perfect solution, only trade-offs.",
+    m7_terms: [
+      { front: "Sharp Power", back: "Between soft and hard power: influence via infiltration, bribery, manipulation. China's primary tool of external influence." },
+      { front: "Foreign Agent / Infiltration", back: "An individual or organisation acting on instructions, mandates, or funding of a foreign government or political force." },
+      { front: "FARA / FITS", back: "US 1938 Foreign Agents Registration Act / Australia 2018 Foreign Influence Transparency Scheme — successful models of disclosure registration." },
+      { front: "Grey Zone Operations", back: "Pressure tools between peace and war: cognitive warfare, economic sanctions, hosting village heads, military flights, etc." },
+      { front: "Silicon Shield", back: "Taiwan's irreplaceable position in global semiconductor supply, regarded as economic deterrence against PRC armed action." },
+      { front: "Silicon Shield 2.0", back: "From TSMC dependence to semiconductor ecosystem deeply tied with democracies (CHIPS Act, Kumamoto, ESMC)." },
+      { front: "Asymmetric Active Presence", back: "Not confronting in military or economic gross terms — using democratic showcase, silicon shield, counter-cognitive-warfare experience, civic ties for leverage." },
+      { front: "Cofacts / MyGoPen", back: "Taiwan's open-source fact-checking tools — important exports for international cooperation networks." }
+    ],
+    m7_q: [
+      { q: "In the three-phase evolution of China's infiltration, the main feature of the 2020s is:", opts: ["Traditional intelligence","Commercial united front","Sharp-power comprehensive (cybertroops + agents + local encirclement)","Military confrontation"], ans: _A2, exp: "2020s sharp-power comprehensive: cybertroops, agents, local encirclement combined — widest reach, most concealable." },
+      { q: "The largest structural weakness in agent-infiltration defence is at:", opts: ["President and central government","Legislators","Village heads and local factions","Military generals"], ans: _A2, exp: "Local level has the lowest oversight, highest information asymmetry, most concealable transactions. China can build a dense agent network with relatively little investment." },
+      { q: "The core spirit of 'disclosure ≠ censorship':", opts: ["Forbid certain speech","Mandate transparency rather than censor content","Total laissez-faire","Criminalise all foreign contact"], ans: _A1, exp: "FITS / FARA model: mandatory registration discloses funding and identity but does not forbid speech. Core: 'let voters know who speaks for whom'." },
+      { q: "Which is NOT one of the four pillars of active counter?", opts: ["Democratic showcase","Silicon Shield 2.0","Military confrontation on PRC soil","Counter-cognitive-warfare experience export"], ans: _A2, exp: "This position rejects mirroring PRC methods or military provocation. Four pillars: democratic showcase, silicon shield, cognitive warfare experience, civic ties." },
+      { q: "The core distinction 'who we are' vs 'what we do':", opts: ["The former is existential value; the latter is concrete action","Identical","The latter is more important","The former unimportant"], ans: _A0, exp: "This position's core: Taiwan's counter-power lies in existence itself (democracy, openness, freedom). Once methods mirror the PRC, moral and diplomatic advantage is lost." },
+      { q: "The risks of over-defence and under-defence respectively are:", opts: ["New McCarthyism vs Hong-Kong-isation","No risk","Only over-defence risk","Only under-defence risk"], ans: _A0, exp: "Over-defence → harms democratic freedom (new McCarthyism); under-defence → loss of sovereignty (Hong-Kong-isation). Balancing is the core challenge." }
+    ],
+
+    mlab_nav: "8. Interactive Lab",
+    mlab_title: "Interactive Lab",
+    mlab_desc: "Six interactive activities to connect factual knowledge with normative thinking and form your own judgement.",
+    mlab_labs: [
+      { title: "🎭 Three-Actor Perspective Switching", desc: "Read Lai's May 2024 inauguration speech and write each actor's likely interpretation (ROC, PRC, US). Compare with the module's framework to detect your own bias." },
+      { title: "📜 Treaty Reading Workshop: 80 Years of a Preposition", desc: "Compare 1895 Shimonoseki §2 and 1951 SFPT §2(b) in English original. Circle the key verbs and prepositions for sovereignty transfer; explain in your own words why the presence/absence of 'to' is the core dispute." },
+      { title: "🗺 Timeline Reassembly: from Event to Legal Basis", desc: "9 historical events (shuffled) — order them chronologically and label each as 'treaty', 'proclamation', 'military order', or 'political declaration'." },
+      { title: "⚖️ Position Spectrum Self-Test", desc: "10 scenario questions, e.g., 'Should the main ROC constitution be amended?' 'Should we negotiate unification with PRC?' Each item offers 5 positions. Output: your position on three axes — unification-independence, cross-Strait approach, constitutional reform. Note: this test does not judge right/wrong; it helps you see your position structure." },
+      { title: "🔍 Counter-Argument Challenge: Can You Defend the Other Side?", desc: "Pick any position from M6 or M7 (e.g., 'prefer constitutional rigidity'); write the strongest counter-argument (150 words). Compare with the module's counter-arguments. Goal: understand that the other side is not stupid or malicious — they reason from different but legitimate considerations." },
+      { title: "💬 Public Discussion Workshop: Four Common Misjudgements", desc: "Read four fictional online comments (e.g., treating a Trump remark as US policy pivot; judging Ma Ying-jeou by pro-independence standards). Identify the misjudgement type in each (cross-side definition; three-layer conflation; tactical-vs-strategic confusion) and write a more accurate version." }
+    ],
+
+    mres_nav: "9. Resources",
+    mres_title: "Learning Resources",
+    mres_desc: "Further reading suggestions across four categories: official documents, academic research, think-tank analysis, news reporting. Read critically — note each source's position and limits.",
+
+    date: "Version 2026.5.17",
+    copyright: "For Educational Use Only",
+    architect_label: "Architect:",
+    architect_name: "Prof. Shihmin Lo",
+    architect_url: "https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo"
+  }
+};
+
+// ================== Icon Components ==================
+const IconBookOpen = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>;
+const IconAlertTriangle = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>;
+const IconCheckCircle = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>;
+const IconGlobe = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>;
+const IconChevronRight = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"/></svg>;
+const IconMenu = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>;
+const IconX = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>;
+const IconMoon = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>;
+const IconSun = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>;
+const IconPlay = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>;
+const IconPause = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>;
+const IconSquare = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14"/></svg>;
+const IconActivity = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>;
+const IconHome = ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>;
+const IconFlask = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 2v6L4 20a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2L15 8V2"/><line x1="9" y1="2" x2="15" y2="2"/></svg>;
+const IconScroll = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 2v18a2 2 0 0 0 4 0V4a2 2 0 1 1 4 0v18"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M22 22H10"/></svg>;
+const IconClock = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>;
+const IconShield = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>;
+const IconRadio = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>;
+const IconUsers = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>;
+const IconTarget = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>;
+const IconStar = ({size=20}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>;
+
+// ================== FlipCardDeck ==================
+const FlipCardDeck = ({ terms, t, moduleId, onCardRead }) => {
+  const [groupIdx, setGroupIdx] = useState(0);
+  const [flipped, setFlipped] = useState({});
+  const [readSet, setReadSet] = useState(new Set());
+  const [shownSet, setShownSet] = useState(new Set());
+  const [shuffledOrder] = useState(() => [...Array(terms.length).keys()].sort(() => Math.random() - 0.5));
+  const groupSize = 2;
+  const totalGroups = Math.ceil(terms.length / groupSize);
+  const startIdx = groupIdx * groupSize;
+  const currentCardIndices = shuffledOrder.slice(startIdx, startIdx + groupSize);
+
+  useEffect(() => {
+    const newShown = new Set(shownSet);
+    currentCardIndices.forEach(idx => newShown.add(idx));
+    if (newShown.size !== shownSet.size) setShownSet(newShown);
+  }, [groupIdx]);
+
+  const handleFlip = (origIdx) => {
+    setFlipped(f => ({ ...f, [origIdx]: !f[origIdx] }));
+    if (!readSet.has(origIdx)) {
+      const newRead = new Set(readSet); newRead.add(origIdx); setReadSet(newRead);
+      if (onCardRead) onCardRead(moduleId, newRead.size, shownSet.size, terms.length);
+    }
+  };
+
+  const statusText = t.flip_status.replace('{read}', readSet.size).replace('{shown}', shownSet.size).replace('{total}', terms.length);
+
+  return (
+    <div className="mt-8">
+      <h3 className="text-lg font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">{t.key_terms}</h3>
+      <p className="text-sm text-slate-400 dark:text-slate-500 mb-4">{statusText}</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {currentCardIndices.map((origIdx) => {
+          const term = terms[origIdx];
+          return (
+            <div key={origIdx} className="perspective cursor-pointer h-40" onClick={() => handleFlip(origIdx)}>
+              <div className={`transform-style-3d relative w-full h-full transition-transform duration-500 ${flipped[origIdx] ? 'rotate-y-180' : ''}`}>
+                <div className="backface-hidden absolute inset-0 bg-white dark:bg-slate-800 rounded-xl p-4 flex flex-col items-center justify-center border border-slate-200 dark:border-slate-700 shadow-sm">
+                  <p className="font-serif font-bold text-center text-[#004030] dark:text-[#D8C3A5] selection-styled">{term.front}</p>
+                  <p className="text-xs text-slate-400 dark:text-slate-500 mt-3">{t.flip_prompt}</p>
+                </div>
+                <div className="backface-hidden rotate-y-180 absolute inset-0 bg-[#004030] dark:bg-slate-700 rounded-xl p-4 flex items-center justify-center overflow-hidden">
+                  <p className="text-sm text-center text-[#D8C3A5] dark:text-slate-200 leading-relaxed selection-styled">{term.back}</p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div className="flex items-center gap-3 mt-4">
+        <button onClick={() => { setGroupIdx(0); setFlipped({}); }} className="px-4 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300">
+          {t.flip_retry}
+        </button>
+        <button onClick={() => groupIdx < totalGroups - 1 && setGroupIdx(groupIdx + 1)} disabled={groupIdx >= totalGroups - 1}
+          className="px-4 py-2 text-sm bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg disabled:opacity-40">
+          {t.flip_next}
+        </button>
+      </div>
+    </div>
+  );
+};
+
+// ================== ModuleQuiz ==================
+const ModuleQuiz = ({ questions, t, moduleId, onQuizSubmit, moduleName }) => {
+  const [selected, setSelected] = useState({});
+  const [submitted, setSubmitted] = useState({});
+  const [groupIdx, setGroupIdx] = useState(0);
+  const groupSize = 2;
+  const [quizIndices] = useState(() => [...Array(questions.length).keys()].sort(() => Math.random() - 0.5));
+  const totalGroups = Math.ceil(quizIndices.length / groupSize);
+  const [shuffledMaps] = useState(() => quizIndices.map(qIdx => {
+    const n = questions[qIdx].opts.length;
+    return [...Array(n).keys()].sort(() => Math.random() - 0.5);
+  }));
+
+  const totalAnswered = Object.keys(selected).length;
+  const computeCorrect = () => {
+    let c = 0;
+    quizIndices.forEach((qIdx, qi) => {
+      if (selected[qi] === undefined) return;
+      if (shuffledMaps[qi][selected[qi]] === _d(questions[qIdx].ans)) c++;
+    });
+    return c;
+  };
+  const statusText = t.quiz_status.replace('{correct}', computeCorrect()).replace('{answered}', totalAnswered).replace('{total}', quizIndices.length);
+
+  const currentStart = groupIdx * groupSize;
+  const currentIndices = quizIndices.slice(currentStart, currentStart + groupSize);
+
+  const handleGroupSubmit = () => {
+    const allDone = currentIndices.every((_, i) => selected[currentStart + i] !== undefined);
+    if (!allDone) return;
+    setSubmitted(s => ({ ...s, [groupIdx]: true }));
+    if (groupIdx === totalGroups - 1 || Object.keys(submitted).length + 1 === totalGroups) {
+      const wrongQs = [];
+      let correct = 0;
+      quizIndices.forEach((qIdx, qi) => {
+        if (selected[qi] === undefined) return;
+        if (shuffledMaps[qi][selected[qi]] === _d(questions[qIdx].ans)) correct++;
+        else wrongQs.push(questions[qIdx].q);
+      });
+      if (onQuizSubmit) onQuizSubmit(moduleId, correct, quizIndices.length, wrongQs, moduleName);
+    }
+  };
+
+  const handleRetry = () => { setSelected({}); setSubmitted({}); setGroupIdx(0); };
+
+  return (
+    <div className="mt-12 p-6 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
+      <h3 className="text-xl font-serif font-bold text-[#004030] dark:text-[#D8C3A5] mb-2">{t.quiz_title}</h3>
+      <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">{statusText}</p>
+      <div className="space-y-6">
+        {currentIndices.map((qIdx, i) => {
+          const idxKey = currentStart + i;
+          const q = questions[qIdx];
+          const groupSubmitted = submitted[groupIdx];
+          const userPick = selected[idxKey];
+          const correctIdx = _d(q.ans);
+          return (
+            <div key={`${groupIdx}-${i}`} className="bg-white dark:bg-slate-800 p-5 rounded-lg border border-slate-200 dark:border-slate-700">
+              <p className="font-bold text-slate-800 dark:text-slate-100 mb-3 selection-styled">{idxKey + 1}. {q.q}</p>
+              <div className="space-y-2">
+                {shuffledMaps[currentStart + i].map((origOptIdx, displayIdx) => {
+                  const isPicked = userPick === displayIdx;
+                  const isCorrect = origOptIdx === correctIdx;
+                  let cls = 'border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700';
+                  if (groupSubmitted) {
+                    if (isCorrect) cls = 'border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30';
+                    else if (isPicked && !isCorrect) cls = 'border-2 border-red-500 bg-red-50 dark:bg-red-900/30';
+                  } else if (isPicked) {
+                    cls = 'border-2 border-[#004030] dark:border-[#D8C3A5] bg-[#004030]/5 dark:bg-[#D8C3A5]/10';
+                  }
+                  return (
+                    <button key={displayIdx} disabled={groupSubmitted}
+                      onClick={() => setSelected(s => ({ ...s, [idxKey]: displayIdx }))}
+                      className={`block w-full text-left p-3 text-sm rounded-lg transition-colors selection-styled ${cls}`}>
+                      <span className="text-slate-700 dark:text-slate-200">{q.opts[origOptIdx]}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              {groupSubmitted && (
+                <div className="mt-3 p-3 rounded-lg bg-slate-100 dark:bg-slate-900/50">
+                  <p className={`text-sm font-bold mb-1 ${shuffledMaps[currentStart+i][userPick] === correctIdx ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'}`}>
+                    {shuffledMaps[currentStart+i][userPick] === correctIdx ? '✓ ' + t.correct : '✗ ' + t.incorrect}
+                  </p>
+                  <p className="text-sm text-slate-700 dark:text-slate-300 selection-styled"><span className="font-bold">{t.explanation}: </span>{q.exp}</p>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <div className="flex items-center gap-3 mt-6">
+        {!submitted[groupIdx] ? (
+          <button onClick={handleGroupSubmit}
+            disabled={!currentIndices.every((_, i) => selected[currentStart + i] !== undefined)}
+            className="px-5 py-2.5 text-sm bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg disabled:opacity-40">
+            {t.submit}
+          </button>
+        ) : (
+          <button onClick={() => groupIdx < totalGroups - 1 && setGroupIdx(groupIdx + 1)} disabled={groupIdx >= totalGroups - 1}
+            className="px-5 py-2.5 text-sm bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg disabled:opacity-40">
+            {t.quiz_next}
+          </button>
+        )}
+        <button onClick={handleRetry} className="px-4 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300">
+          {t.quiz_retry}
+        </button>
+      </div>
+    </div>
+  );
+};
+
+// ================== M0 Executive Summary ==================
+const ModuleZero = ({ t, lang, setModule }) => (
+  <div className="animate-fade-in space-y-12">
+    <div className="text-center">
+      <p className="text-xs uppercase tracking-[0.3em] text-[#8B2E2E] dark:text-[#D8C3A5]/70 mb-4 font-bold">{t.subtitle}</p>
+      <h1 className="font-serif font-black text-3xl md:text-5xl text-[#004030] dark:text-[#D8C3A5] mb-6 leading-tight selection-styled">{t.m0_title}</h1>
+      <p className="max-w-3xl mx-auto text-slate-600 dark:text-slate-300 leading-relaxed selection-styled">{t.m0_intro}</p>
+    </div>
+
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      {t.m0_stats.map((s, i) => (
+        <div key={i} className="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 text-center">
+          <p className="font-serif font-black text-2xl md:text-3xl text-[#004030] dark:text-[#D8C3A5]">{s.val}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 uppercase tracking-wider">{s.label}</p>
+        </div>
+      ))}
+    </div>
+
+    <div className="bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 border-l-4 border-amber-600 dark:border-amber-400 rounded-r-xl p-6">
+      <h3 className="font-bold text-amber-900 dark:text-amber-200 mb-2 flex items-center gap-2"><IconAlertTriangle size={18}/>{t.m0_disclaimer_title}</h3>
+      <p className="text-sm text-amber-900/80 dark:text-amber-100/80 leading-relaxed selection-styled">{t.m0_disclaimer}</p>
+    </div>
+
+    <div>
+      <h2 className="font-serif font-bold text-2xl text-[#004030] dark:text-[#D8C3A5] mb-2">{t.m0_why}</h2>
+      <p className="text-slate-600 dark:text-slate-300 leading-relaxed selection-styled">{t.m0_why_desc}</p>
+    </div>
+
+    <div>
+      <h2 className="font-serif font-bold text-2xl text-[#004030] dark:text-[#D8C3A5] mb-6">{lang === 'zh' ? '七個學習模組' : 'Seven Learning Modules'}</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {t.m0_modules.map((m, i) => (
+          <button key={i} onClick={() => setModule(i+1)}
+            className="text-left bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-[#004030] dark:hover:border-[#D8C3A5] hover:shadow-md transition-all group">
+            <div className="flex items-start gap-3">
+              <span className="font-serif font-black text-2xl text-[#D8C3A5] dark:text-[#004030] bg-[#004030] dark:bg-[#D8C3A5] w-12 h-12 flex items-center justify-center rounded-lg shrink-0">{m.num}</span>
+              <div>
+                <p className="font-bold text-[#004030] dark:text-[#D8C3A5] group-hover:underline selection-styled">{m.title}</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 selection-styled">{m.desc}</p>
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div className="text-center pt-4">
+      <button onClick={() => setModule(1)}
+        className="px-8 py-4 bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-xl hover:scale-105 transition-transform shadow-lg">
+        {t.m0_start}
+      </button>
+    </div>
+  </div>
+);
+
+// ================== ModuleLearn (M1-M5) ==================
+const ModuleLearn = ({ moduleKey, t, lang, onCardRead, onQuizSubmit }) => {
+  const title = t[`${moduleKey}_title`];
+  const overview = t[`${moduleKey}_overview`];
+  const highlights = t[`${moduleKey}_highlights`] || [];
+  const p1 = t[`${moduleKey}_p1`], p2 = t[`${moduleKey}_p2`], p3 = t[`${moduleKey}_p3`];
+  const wrapup = t[`${moduleKey}_wrapup`];
+  const terms = t[`${moduleKey}_terms`] || [];
+  const questions = t[`${moduleKey}_q`] || [];
+  const moduleId = parseInt(moduleKey.replace('m',''), 10);
+
+  return (
+    <div className="animate-fade-in space-y-8">
+      <h1 className="font-serif font-black text-3xl md:text-4xl text-[#004030] dark:text-[#D8C3A5] selection-styled">{title}</h1>
+
+      <section>
+        <h3 className="text-sm uppercase tracking-widest text-[#8B2E2E] dark:text-amber-300 font-bold mb-3">{t.overview_label}</h3>
+        <p className="text-slate-700 dark:text-slate-200 leading-relaxed text-lg selection-styled">{overview}</p>
+      </section>
+
+      <section className="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-200 dark:border-slate-700">
+        <h3 className="text-sm uppercase tracking-widest text-[#8B2E2E] dark:text-amber-300 font-bold mb-4">{t.highlights_label}</h3>
+        <ul className="space-y-2">
+          {highlights.map((h, i) => (
+            <li key={i} className="flex items-start gap-2 text-slate-700 dark:text-slate-200 selection-styled">
+              <IconChevronRight size={16}/><span className="flex-1">{h}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h3 className="text-sm uppercase tracking-widest text-[#8B2E2E] dark:text-amber-300 font-bold mb-4">{t.deep_dive_label}</h3>
+        <div className="space-y-4 text-slate-700 dark:text-slate-200 leading-relaxed selection-styled">
+          {p1 && <p>{p1}</p>}
+          {p2 && <p>{p2}</p>}
+          {p3 && <p>{p3}</p>}
+        </div>
+      </section>
+
+      {terms.length > 0 && <FlipCardDeck terms={terms} t={t} moduleId={moduleId} onCardRead={onCardRead} key={`cards-${moduleKey}-${lang}`}/>}
+
+      {wrapup && (
+        <section className="bg-[#004030]/5 dark:bg-[#D8C3A5]/10 border-l-4 border-[#004030] dark:border-[#D8C3A5] p-5 rounded-r-xl">
+          <h3 className="text-sm uppercase tracking-widest text-[#004030] dark:text-[#D8C3A5] font-bold mb-2">{t.wrapup_label}</h3>
+          <p className="text-slate-700 dark:text-slate-200 leading-relaxed selection-styled">{wrapup}</p>
+        </section>
+      )}
+
+      {questions.length > 0 && <ModuleQuiz questions={questions} t={t} moduleId={moduleId} onQuizSubmit={onQuizSubmit} moduleName={title} key={`quiz-${moduleKey}-${lang}`}/>}
+    </div>
+  );
+};
+
+// ================== ModuleNormative (M6, M7) ==================
+const ModuleNormative = ({ moduleKey, t, lang, onCardRead, onQuizSubmit }) => {
+  const title = t[`${moduleKey}_title`];
+  const overview = t[`${moduleKey}_overview`];
+  const highlights = t[`${moduleKey}_highlights`] || [];
+  const position = t[`${moduleKey}_position`];
+  const p1 = t[`${moduleKey}_p1`], p2 = t[`${moduleKey}_p2`], p3 = t[`${moduleKey}_p3`];
+  const counter = t[`${moduleKey}_counter`];
+  const evidence = t[`${moduleKey}_evidence`];
+  const wrapup = t[`${moduleKey}_wrapup`];
+  const terms = t[`${moduleKey}_terms`] || [];
+  const questions = t[`${moduleKey}_q`] || [];
+  const moduleId = parseInt(moduleKey.replace('m',''), 10);
+
+  return (
+    <div className="animate-fade-in space-y-8">
+      <div className="bg-gradient-to-br from-red-50 to-amber-50 dark:from-red-900/20 dark:to-amber-900/20 border-2 border-red-300 dark:border-red-700 rounded-xl p-5">
+        <h3 className="font-bold text-red-900 dark:text-red-200 mb-2 flex items-center gap-2"><IconAlertTriangle size={20}/>{t.normative_warning_title}</h3>
+        <p className="text-sm text-red-900/80 dark:text-red-100/80 leading-relaxed selection-styled">{t.normative_warning}</p>
+      </div>
+
+      <h1 className="font-serif font-black text-3xl md:text-4xl text-[#004030] dark:text-[#D8C3A5] selection-styled">{title}</h1>
+
+      <section>
+        <h3 className="text-sm uppercase tracking-widest text-[#8B2E2E] dark:text-amber-300 font-bold mb-3">{t.overview_label}</h3>
+        <p className="text-slate-700 dark:text-slate-200 leading-relaxed text-lg selection-styled">{overview}</p>
+      </section>
+
+      <section className="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-200 dark:border-slate-700">
+        <h3 className="text-sm uppercase tracking-widest text-[#8B2E2E] dark:text-amber-300 font-bold mb-4">{t.highlights_label}</h3>
+        <ul className="space-y-2">
+          {highlights.map((h, i) => (
+            <li key={i} className="flex items-start gap-2 text-slate-700 dark:text-slate-200 selection-styled">
+              <IconChevronRight size={16}/><span className="flex-1">{h}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {position && (
+        <section className="bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] p-6 rounded-xl">
+          <h3 className="text-sm uppercase tracking-widest font-bold mb-3 opacity-90">{t.position_label}</h3>
+          <p className="leading-relaxed font-medium selection-styled">{position}</p>
+        </section>
+      )}
+
+      <section>
+        <h3 className="text-sm uppercase tracking-widest text-[#8B2E2E] dark:text-amber-300 font-bold mb-4">{t.deep_dive_label}</h3>
+        <div className="space-y-4 text-slate-700 dark:text-slate-200 leading-relaxed selection-styled">
+          {p1 && <p>{p1}</p>}
+          {p2 && <p>{p2}</p>}
+          {p3 && <p>{p3}</p>}
+        </div>
+      </section>
+
+      {counter && (
+        <section className="bg-amber-50 dark:bg-amber-900/20 border-2 border-amber-400 dark:border-amber-600 rounded-xl p-6">
+          <h3 className="text-sm uppercase tracking-widest text-amber-900 dark:text-amber-200 font-bold mb-3">{t.counter_view_label}</h3>
+          <p className="text-amber-900 dark:text-amber-100 leading-relaxed selection-styled">{counter}</p>
+        </section>
+      )}
+
+      {evidence && (
+        <section className="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 dark:border-blue-400 rounded-r-xl p-6">
+          <h3 className="text-sm uppercase tracking-widest text-blue-900 dark:text-blue-200 font-bold mb-3">{t.evidence_label}</h3>
+          <p className="text-blue-900 dark:text-blue-100 leading-relaxed selection-styled">{evidence}</p>
+        </section>
+      )}
+
+      {terms.length > 0 && <FlipCardDeck terms={terms} t={t} moduleId={moduleId} onCardRead={onCardRead} key={`cards-${moduleKey}-${lang}`}/>}
+
+      {wrapup && (
+        <section className="bg-[#004030]/5 dark:bg-[#D8C3A5]/10 border-l-4 border-[#004030] dark:border-[#D8C3A5] p-5 rounded-r-xl">
+          <h3 className="text-sm uppercase tracking-widest text-[#004030] dark:text-[#D8C3A5] font-bold mb-2">{t.wrapup_label}</h3>
+          <p className="text-slate-700 dark:text-slate-200 leading-relaxed selection-styled">{wrapup}</p>
+        </section>
+      )}
+
+      {questions.length > 0 && <ModuleQuiz questions={questions} t={t} moduleId={moduleId} onQuizSubmit={onQuizSubmit} moduleName={title} key={`quiz-${moduleKey}-${lang}`}/>}
+    </div>
+  );
+};
+
+// ================== Lab ==================
+const ModuleLab = ({ t, lang }) => {
+  const [openIdx, setOpenIdx] = useState(null);
+  return (
+    <div className="animate-fade-in space-y-6">
+      <h1 className="font-serif font-black text-3xl md:text-4xl text-[#004030] dark:text-[#D8C3A5] flex items-center gap-3 selection-styled">
+        <IconFlask size={32}/>{t.mlab_title}
+      </h1>
+      <p className="text-slate-600 dark:text-slate-300 leading-relaxed selection-styled">{t.mlab_desc}</p>
+      <div className="space-y-4">
+        {t.mlab_labs.map((lab, i) => (
+          <div key={i} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <button onClick={() => setOpenIdx(openIdx === i ? null : i)}
+              className="w-full text-left p-5 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-700/50">
+              <span className="font-bold text-[#004030] dark:text-[#D8C3A5] selection-styled">{i+1}. {lab.title}</span>
+              <span className={`transition-transform ${openIdx === i ? 'rotate-90' : ''}`}><IconChevronRight/></span>
+            </button>
+            {openIdx === i && (
+              <div className="px-5 pb-5 pt-2 border-t border-slate-200 dark:border-slate-700 animate-fade-in">
+                <p className="text-slate-700 dark:text-slate-200 leading-relaxed selection-styled">{lab.desc}</p>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+// ================== Resources ==================
+const ModuleResources = ({ t, lang }) => {
+  const resources = lang === 'zh' ? [
+    { cat: '官方文件', items: [
+      { name: '中華民國憲法及增修條文', url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001', desc: '法務部全國法規資料庫' },
+      { name: '中華民國總統府演說紀錄', url: 'https://www.president.gov.tw/News', desc: '歷任總統演說、外交言論官方版本' },
+      { name: '舊金山和約 §2(b) 全文', url: 'https://en.wikisource.org/wiki/Treaty_of_Peace_with_Japan', desc: 'Wikisource 國際條約原文' },
+      { name: '臺灣關係法 (TRA)', url: 'https://www.ait.org.tw/our-relationship/policy-history/key-u-s-foreign-policy-documents-region/taiwan-relations-act/', desc: 'AIT 官方版本' }
+    ]},
+    { cat: '學術研究', items: [
+      { name: '林孝庭《意外的國度》', url: '', desc: '東吳大學出版,聯經 2017。從美國檔案看 1945-1954 ROC 在臺定位' },
+      { name: '周湘華《1971 年中華民國退聯國案研究》', url: '', desc: '臺灣師大博論。聯合國第 2758 號決議的法律性質分析' },
+      { name: 'Hung-mao Tien, The Great Transition', url: '', desc: '1989 出版。ROC 民主化早期文獻' },
+      { name: 'V-Dem Institute Annual Report', url: 'https://v-dem.net/', desc: 'V-Dem 民主指數年度報告' }
+    ]},
+    { cat: '智庫分析', items: [
+      { name: 'Brookings: Taiwan-China Relations', url: 'https://www.brookings.edu/topic/taiwan/', desc: '布魯金斯學會台海研究' },
+      { name: 'Global Taiwan Institute', url: 'https://globaltaiwan.org/', desc: 'GTI 華府智庫,週報 + 政策文章' },
+      { name: 'CSIS: China Power Project', url: 'https://chinapower.csis.org/', desc: 'CSIS 中國研究中心' },
+      { name: '兩岸政策協會', url: 'https://www.tspc.tw/', desc: '臺灣本土智庫' }
+    ]},
+    { cat: '新聞與事實查核', items: [
+      { name: '台灣事實查核中心', url: 'https://tfc-taiwan.org.tw/', desc: '獨立事實查核機構' },
+      { name: 'Cofacts 真的假的', url: 'https://cofacts.tw/', desc: '開源協作事實查核' },
+      { name: 'MyGoPen 麥擱騙', url: 'https://www.mygopen.com/', desc: '長者親友圈謠言查核' },
+      { name: '報導者 The Reporter', url: 'https://www.twreporter.org/', desc: '臺灣深度新聞媒體' }
+    ]}
+  ] : [
+    { cat: 'Official Documents', items: [
+      { name: 'ROC Constitution & Amendments', url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001', desc: 'MOJ Laws & Regulations Database' },
+      { name: 'ROC Presidential Speeches', url: 'https://www.president.gov.tw/News', desc: 'Official speech records' },
+      { name: 'San Francisco Peace Treaty §2(b)', url: 'https://en.wikisource.org/wiki/Treaty_of_Peace_with_Japan', desc: 'Wikisource original text' },
+      { name: 'Taiwan Relations Act (TRA)', url: 'https://www.ait.org.tw/our-relationship/policy-history/key-u-s-foreign-policy-documents-region/taiwan-relations-act/', desc: 'AIT official text' }
+    ]},
+    { cat: 'Academic Research', items: [
+      { name: 'Lin Hsiao-ting, Accidental State', url: '', desc: 'Harvard Univ. Press 2017. US archives on ROC-Taiwan 1945-1954' },
+      { name: 'Steven Phillips, Between Assimilation and Independence', url: '', desc: 'Stanford 2003' },
+      { name: 'Hung-mao Tien, The Great Transition', url: '', desc: '1989. Early ROC democratization' },
+      { name: 'V-Dem Institute Annual Report', url: 'https://v-dem.net/', desc: 'Annual democracy index report' }
+    ]},
+    { cat: 'Think Tanks', items: [
+      { name: 'Brookings: Taiwan-China Relations', url: 'https://www.brookings.edu/topic/taiwan/', desc: 'Brookings Strait research' },
+      { name: 'Global Taiwan Institute', url: 'https://globaltaiwan.org/', desc: 'GTI weekly briefs + policy papers' },
+      { name: 'CSIS: China Power Project', url: 'https://chinapower.csis.org/', desc: 'CSIS China studies' },
+      { name: 'Taiwan Strait Policy Association', url: 'https://www.tspc.tw/', desc: 'Taiwan-based think tank' }
+    ]},
+    { cat: 'News & Fact-checking', items: [
+      { name: 'Taiwan FactCheck Center', url: 'https://tfc-taiwan.org.tw/', desc: 'Independent fact-checking' },
+      { name: 'Cofacts', url: 'https://cofacts.tw/', desc: 'Open-source collaborative fact-checking' },
+      { name: 'MyGoPen', url: 'https://www.mygopen.com/', desc: 'Rumour-check for senior community' },
+      { name: 'The Reporter', url: 'https://www.twreporter.org/', desc: 'Taiwan investigative journalism' }
+    ]}
+  ];
+
+  return (
+    <div className="animate-fade-in space-y-6">
+      <h1 className="font-serif font-black text-3xl md:text-4xl text-[#004030] dark:text-[#D8C3A5] flex items-center gap-3 selection-styled">
+        <IconGlobe size={32}/>{t.mres_title}
+      </h1>
+      <p className="text-slate-600 dark:text-slate-300 leading-relaxed selection-styled">{t.mres_desc}</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {resources.map((cat, i) => (
+          <div key={i} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+            <h3 className="font-serif font-bold text-lg text-[#004030] dark:text-[#D8C3A5] mb-4 selection-styled">{cat.cat}</h3>
+            <div className="space-y-3">
+              {cat.items.map((item, j) => (
+                <div key={j} className="border-l-2 border-[#D8C3A5] pl-3">
+                  {item.url ? (
+                    <a href={item.url} target="_blank" rel="noopener noreferrer"
+                      className="font-bold text-[#004030] dark:text-[#D8C3A5] hover:underline selection-styled">{item.name}</a>
+                  ) : (
+                    <p className="font-bold text-slate-700 dark:text-slate-200 selection-styled">{item.name}</p>
+                  )}
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 selection-styled">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+// ================== Analytics ==================
+const ModuleAnalytics = ({ t, lang, analytics, studentInfo, setStudentInfo, modulesList, setModule, clearAll }) => {
+  const totalTime = analytics.time.reduce((a, b) => a + b, 0);
+  const totalClicks = analytics.clicks.reduce((a, b) => a + b, 0);
+  const totalCorrect = analytics.quizCorrect.reduce((a, b) => a + b, 0);
+  const totalAnswered = analytics.quizTotal.reduce((a, b) => a + b, 0);
+  const overallAcc = totalAnswered > 0 ? Math.round(totalCorrect / totalAnswered * 100) : 0;
+  const cardsReadSum = (analytics.cardsRead || []).reduce((a, b) => a + b, 0);
+  const cardsTotalSum = (analytics.cardsTotal || []).reduce((a, b) => a + b, 0);
+  const cardUsage = cardsTotalSum > 0 ? Math.round(cardsReadSum / cardsTotalSum * 100) : 0;
+
+  const weakModules = [];
+  for (let i = 1; i <= NUM_LEARN; i++) {
+    if (analytics.quizTotal[i] > 0) {
+      const acc = Math.round(analytics.quizCorrect[i] / analytics.quizTotal[i] * 100);
+      if (acc < 75) weakModules.push({ id: i, name: modulesList[i].title, acc, wrong: analytics.wrongTopics[i] || [] });
+    }
+  }
+  weakModules.sort((a, b) => a.acc - b.acc);
+
+  const isComplete = studentInfo.group && studentInfo.dept && studentInfo.studentId && studentInfo.nameEn && studentInfo.nameZh;
+
+  const exportCSV = () => {
+    if (!isComplete) return;
+    const BOM = '\uFEFF';
+    const headers = ['Module','Time(sec)','Clicks','Correct','Answered','Total','Wrong Questions','Cards Read','Cards Total'];
+    const rows = [headers.join(',')];
+    for (let i = 0; i < TOTAL; i++) {
+      const wrong = (analytics.wrongTopics[i] || []).map(w => `"${w.replace(/"/g,'""')}"`).join(' | ');
+      rows.push([
+        modulesList[i].title.replace(/,/g, ';'),
+        analytics.time[i] || 0,
+        analytics.clicks[i] || 0,
+        analytics.quizCorrect[i] || 0,
+        analytics.quizTotal[i] || 0,
+        (analytics.quizTotalQ || [])[i] || 0,
+        wrong ? `"${wrong}"` : '',
+        (analytics.cardsRead || [])[i] || 0,
+        (analytics.cardsTotal || [])[i] || 0
+      ].join(','));
+    }
+    rows.push('');
+    rows.push(['Student Info'].join(','));
+    rows.push(`Group,${studentInfo.group}`);
+    rows.push(`Dept,${studentInfo.dept}`);
+    rows.push(`Student ID,${studentInfo.studentId}`);
+    rows.push(`Name EN,${studentInfo.nameEn}`);
+    rows.push(`Name ZH,${studentInfo.nameZh}`);
+    rows.push(`Total Time,${totalTime}`);
+    rows.push(`Total Clicks,${totalClicks}`);
+    rows.push(`Overall Accuracy,${overallAcc}%`);
+
+    const csv = BOM + rows.join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const yyyy = new Date().getFullYear(); const mm = String(new Date().getMonth()+1).padStart(2,'0'); const dd = String(new Date().getDate()).padStart(2,'0');
+    a.href = url;
+    a.download = `${dict.zh.brand} ${dict.zh.title}_${studentInfo.nameEn} ${studentInfo.nameZh}_${yyyy}${mm}${dd}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="animate-fade-in space-y-8">
+      <div>
+        <h1 className="font-serif font-black text-3xl md:text-4xl text-[#004030] dark:text-[#D8C3A5] flex items-center gap-3 selection-styled">
+          <IconActivity size={32}/>{t.analytics_title}
+        </h1>
+        <p className="text-slate-600 dark:text-slate-300 mt-2 selection-styled">{t.analytics_desc}</p>
+      </div>
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-center">
+          <p className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider">{t.analytics_total_time}</p>
+          <p className="font-serif font-black text-2xl text-[#004030] dark:text-[#D8C3A5] mt-2">{totalTime}{t.analytics_sec}</p>
+        </div>
+        <div className="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-center">
+          <p className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider">{t.analytics_total_clicks}</p>
+          <p className="font-serif font-black text-2xl text-[#004030] dark:text-[#D8C3A5] mt-2">{totalClicks}{t.analytics_times}</p>
+        </div>
+        <div className="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-center">
+          <p className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider">{t.analytics_overall_acc}</p>
+          <p className="font-serif font-black text-2xl text-[#004030] dark:text-[#D8C3A5] mt-2">{overallAcc}%</p>
+        </div>
+        <div className="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-center">
+          <p className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider">{t.analytics_card_usage}</p>
+          <p className="font-serif font-black text-2xl text-[#004030] dark:text-[#D8C3A5] mt-2">{cardUsage}%</p>
+        </div>
+      </div>
+
+      <div className="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700">
+        <h3 className="font-bold text-[#004030] dark:text-[#D8C3A5] mb-4 selection-styled">{t.analytics_progress_title}</h3>
+        <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
+          {modulesList.map((m, i) => {
+            const visited = (analytics.time[i] || 0) > 0;
+            const quizDone = (analytics.quizTotal[i] || 0) > 0;
+            return (
+              <button key={i} onClick={() => setModule(i)}
+                className={`text-xs p-2 rounded-lg border transition-all ${
+                  quizDone ? 'bg-emerald-100 dark:bg-emerald-900/40 border-emerald-400 text-emerald-900 dark:text-emerald-200' :
+                  visited ? 'bg-blue-50 dark:bg-blue-900/30 border-blue-300 text-blue-900 dark:text-blue-200' :
+                  'bg-slate-50 dark:bg-slate-700 border-slate-300 dark:border-slate-600 text-slate-500 dark:text-slate-400'
+                }`}>
+                <div className="font-bold">M{i}</div>
+                <div className="truncate">{m.title.split(' ')[0]}</div>
+              </button>
+            );
+          })}
+        </div>
+        <div className="flex gap-4 text-xs mt-3 text-slate-500 dark:text-slate-400">
+          <span>🟢 {t.analytics_progress_quiz_done}</span>
+          <span>🔵 {t.analytics_progress_visited}</span>
+          <span>⚪ {t.analytics_progress_not_visited}</span>
+        </div>
+      </div>
+
+      <div className="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700">
+        <h3 className="font-bold text-[#004030] dark:text-[#D8C3A5] mb-4 selection-styled">{t.analytics_wp_title}</h3>
+        {weakModules.length > 0 ? (
+          <div className="space-y-3">
+            {weakModules.map((w, i) => (
+              <div key={i} className="border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20 p-3 rounded-lg">
+                <p className="font-bold text-amber-900 dark:text-amber-200 selection-styled">{w.name} — {w.acc}%</p>
+                {w.wrong.length > 0 && (
+                  <p className="text-xs text-amber-900/80 dark:text-amber-100/70 mt-2 selection-styled"><span className="font-bold">{t.analytics_wp_incorrect}</span> {w.wrong.join(' / ')}</p>
+                )}
+                <button onClick={() => setModule(w.id)} className="text-xs text-[#004030] dark:text-[#D8C3A5] font-bold mt-2 hover:underline">{t.analytics_wp_goto}</button>
+              </div>
+            ))}
+          </div>
+        ) : (
+          totalAnswered > 0 ? <p className="text-emerald-700 dark:text-emerald-300 selection-styled">{t.analytics_wp_allpass}</p>
+          : <p className="text-slate-500 dark:text-slate-400 selection-styled">{t.analytics_no_data}</p>
+        )}
+      </div>
+
+      <div className="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left border-b border-slate-200 dark:border-slate-700">
+              <th className="py-2 px-2 font-bold text-slate-700 dark:text-slate-200">{t.analytics_module}</th>
+              <th className="py-2 px-2 font-bold text-slate-700 dark:text-slate-200">{t.analytics_time}</th>
+              <th className="py-2 px-2 font-bold text-slate-700 dark:text-slate-200">{t.analytics_clicks}</th>
+              <th className="py-2 px-2 font-bold text-slate-700 dark:text-slate-200">{t.analytics_card_usage}</th>
+              <th className="py-2 px-2 font-bold text-slate-700 dark:text-slate-200">{t.analytics_correct_ans_total}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {modulesList.map((m, i) => (
+              <tr key={i} className="border-b border-slate-100 dark:border-slate-700/50">
+                <td className="py-2 px-2 text-slate-700 dark:text-slate-200">M{i}. {m.title}</td>
+                <td className="py-2 px-2 text-slate-600 dark:text-slate-300">{analytics.time[i] || 0}{t.analytics_sec}</td>
+                <td className="py-2 px-2 text-slate-600 dark:text-slate-300">{analytics.clicks[i] || 0}</td>
+                <td className="py-2 px-2 text-slate-600 dark:text-slate-300">{(analytics.cardsRead||[])[i] || 0}/{(analytics.cardsTotal||[])[i] || 0}</td>
+                <td className="py-2 px-2 text-slate-600 dark:text-slate-300">{analytics.quizCorrect[i] || 0}/{analytics.quizTotal[i] || 0}/{(analytics.quizTotalQ||[])[i] || 0}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700">
+        <h3 className="font-bold text-[#004030] dark:text-[#D8C3A5] mb-4 selection-styled">{t.analytics_form_title}</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label className="text-xs text-slate-600 dark:text-slate-400">{t.analytics_group}</label>
+            <select value={studentInfo.group} onChange={e => setStudentInfo(s => ({...s, group: e.target.value}))}
+              className="w-full mt-1 p-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+              <option value="">{t.analytics_group_select}</option>
+              {t.group_options.map(g => <option key={g} value={g}>{g}</option>)}
+            </select>
+          </div>
+          <div>
+            <label className="text-xs text-slate-600 dark:text-slate-400">{t.analytics_dept}</label>
+            <input value={studentInfo.dept} onChange={e => setStudentInfo(s => ({...s, dept: sanitizeName(e.target.value)}))}
+              placeholder={t.analytics_dept_ph}
+              className="w-full mt-1 p-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"/>
+          </div>
+          <div>
+            <label className="text-xs text-slate-600 dark:text-slate-400">{t.analytics_id}</label>
+            <input value={studentInfo.studentId} onChange={e => setStudentInfo(s => ({...s, studentId: sanitizeStudentId(e.target.value)}))}
+              placeholder={t.analytics_id_ph}
+              className="w-full mt-1 p-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"/>
+          </div>
+          <div>
+            <label className="text-xs text-slate-600 dark:text-slate-400">{t.analytics_name_en}</label>
+            <input value={studentInfo.nameEn} onChange={e => setStudentInfo(s => ({...s, nameEn: sanitizeName(e.target.value)}))}
+              placeholder={t.analytics_name_en_ph}
+              className="w-full mt-1 p-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"/>
+          </div>
+          <div>
+            <label className="text-xs text-slate-600 dark:text-slate-400">{t.analytics_name_zh}</label>
+            <input value={studentInfo.nameZh} onChange={e => setStudentInfo(s => ({...s, nameZh: sanitizeName(e.target.value)}))}
+              placeholder={t.analytics_name_zh_ph}
+              className="w-full mt-1 p-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"/>
+          </div>
+        </div>
+        <div className="flex flex-col sm:flex-row gap-3 mt-5">
+          <button onClick={exportCSV} disabled={!isComplete}
+            className="px-5 py-2.5 text-sm bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg disabled:opacity-40">
+            {t.analytics_export_csv}
+          </button>
+          <button onClick={clearAll}
+            className="px-5 py-2.5 text-sm bg-red-600 text-white font-bold rounded-lg hover:bg-red-700">
+            {t.analytics_wp_clear}
+          </button>
+          {!isComplete && <p className="text-xs text-amber-600 dark:text-amber-400 self-center selection-styled">{t.analytics_fill_required}</p>}
+        </div>
+        <p className="text-xs text-slate-400 dark:text-slate-500 mt-4 selection-styled">{t.analytics_wp_saved}</p>
+      </div>
+    </div>
+  );
+};
+
+// ================== Main App ==================
+const App = () => {
+  const [lang, setLang] = useState('zh');
+  const [isDark, setIsDark] = useState(true);
+  const [module, setModuleState] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [ttsState, setTtsState] = useState('idle');
+  const menuRef = useRef(null);
+  const t = dict[lang];
+
+  // Analytics state with localStorage
+  const [analytics, setAnalytics] = useState(() => {
+    try {
+      const saved = localStorage.getItem('tso_analytics_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        // ensure arrays of right length
+        const ensure = (key, def=0) => {
+          if (!Array.isArray(parsed[key]) || parsed[key].length !== TOTAL) parsed[key] = Array(TOTAL).fill(def);
+        };
+        ['time','clicks','quizCorrect','quizTotal','quizTotalQ','cardsRead','cardsTotal'].forEach(k => ensure(k));
+        if (!Array.isArray(parsed.wrongTopics) || parsed.wrongTopics.length !== TOTAL) parsed.wrongTopics = Array.from({length: TOTAL}, () => []);
+        return parsed;
+      }
+    } catch (e) {}
+    return {
+      time: Array(TOTAL).fill(0),
+      clicks: Array(TOTAL).fill(0),
+      quizCorrect: Array(TOTAL).fill(0),
+      quizTotal: Array(TOTAL).fill(0),
+      quizTotalQ: Array(TOTAL).fill(0),
+      cardsRead: Array(TOTAL).fill(0),
+      cardsTotal: Array(TOTAL).fill(0),
+      wrongTopics: Array.from({length: TOTAL}, () => [])
+    };
+  });
+
+  const [studentInfo, setStudentInfo] = useState(() => {
+    try {
+      const saved = localStorage.getItem('tso_student_v1');
+      if (saved) return JSON.parse(saved);
+    } catch (e) {}
+    return { group: '', dept: '', studentId: '', nameEn: '', nameZh: '' };
+  });
+
+  useEffect(() => {
+    localStorage.setItem('tso_analytics_v1', JSON.stringify(analytics));
+  }, [analytics]);
+
+  useEffect(() => {
+    localStorage.setItem('tso_student_v1', JSON.stringify(studentInfo));
+  }, [studentInfo]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+  }, [isDark]);
+
+  // Module time tracking
+  const moduleStartRef = useRef(Date.now());
+  useEffect(() => {
+    moduleStartRef.current = Date.now();
+    return () => {
+      const elapsed = Math.round((Date.now() - moduleStartRef.current) / 1000);
+      if (elapsed > 0 && elapsed < 3600) {
+        setAnalytics(a => {
+          const time = [...a.time]; time[module] = (time[module] || 0) + elapsed;
+          return { ...a, time };
+        });
+      }
+    };
+  }, [module]);
+
+  // Click tracking
+  useEffect(() => {
+    const handler = () => setAnalytics(a => {
+      const clicks = [...a.clicks]; clicks[module] = (clicks[module] || 0) + 1;
+      return { ...a, clicks };
+    });
+    document.addEventListener('click', handler);
+    return () => document.removeEventListener('click', handler);
+  }, [module]);
+
+  // Close menu on outside click
+  useEffect(() => {
+    const handler = (e) => {
+      if (menuOpen && menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [menuOpen]);
+
+  const setModule = (m) => {
+    if (ttsState !== 'idle') { speechSynthesis.cancel(); setTtsState('idle'); }
+    setModuleState(m);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleCardRead = (mId, readCount, shownCount, total) => {
+    setAnalytics(a => {
+      const cr = [...(a.cardsRead || Array(TOTAL).fill(0))]; cr[mId] = readCount;
+      const ct = [...(a.cardsTotal || Array(TOTAL).fill(0))]; ct[mId] = total;
+      return { ...a, cardsRead: cr, cardsTotal: ct };
+    });
+  };
+
+  const handleQuizSubmit = (mId, correct, total, wrongQs, moduleName) => {
+    setAnalytics(a => {
+      const qc = [...a.quizCorrect]; qc[mId] = correct;
+      const qt = [...a.quizTotal]; qt[mId] = total;
+      const qtq = [...(a.quizTotalQ || Array(TOTAL).fill(0))]; qtq[mId] = total;
+      const wt = [...a.wrongTopics]; wt[mId] = wrongQs;
+      return { ...a, quizCorrect: qc, quizTotal: qt, quizTotalQ: qtq, wrongTopics: wt };
+    });
+  };
+
+  const clearAll = () => {
+    if (!window.confirm(t.analytics_wp_clear_confirm)) return;
+    setAnalytics({
+      time: Array(TOTAL).fill(0), clicks: Array(TOTAL).fill(0),
+      quizCorrect: Array(TOTAL).fill(0), quizTotal: Array(TOTAL).fill(0),
+      quizTotalQ: Array(TOTAL).fill(0),
+      cardsRead: Array(TOTAL).fill(0), cardsTotal: Array(TOTAL).fill(0),
+      wrongTopics: Array.from({length: TOTAL}, () => [])
+    });
+  };
+
+  // Module list with icons
+  const modulesList = [
+    { id: 0, title: t.m0_nav, icon: <IconHome size={16}/> },
+    { id: 1, title: t.m1_nav, icon: <IconUsers size={16}/> },
+    { id: 2, title: t.m2_nav, icon: <IconScroll size={16}/> },
+    { id: 3, title: t.m3_nav, icon: <IconClock size={16}/> },
+    { id: 4, title: t.m4_nav, icon: <IconRadio size={16}/> },
+    { id: 5, title: t.m5_nav, icon: <IconTarget size={16}/> },
+    { id: 6, title: t.m6_nav, icon: <IconShield size={16}/> },
+    { id: 7, title: t.m7_nav, icon: <IconStar size={16}/> },
+    { id: IDX_LAB, title: t.mlab_nav, icon: <IconFlask size={16}/> },
+    { id: IDX_RES, title: t.mres_nav, icon: <IconGlobe size={16}/> },
+    { id: IDX_ANA, title: lang === 'zh' ? '10. 學習歷程' : '10. Analytics', icon: <IconActivity size={16}/> }
+  ];
+
+  // TTS
+  const handleTTS = () => {
+    if (!('speechSynthesis' in window)) return;
+    if (ttsState === 'playing') { speechSynthesis.pause(); setTtsState('paused'); return; }
+    if (ttsState === 'paused') { speechSynthesis.resume(); setTtsState('playing'); return; }
+    let texts = [];
+    const mk = `m${module}`;
+    if (module === 0) {
+      texts = [t.m0_title, t.m0_intro, t.m0_why, t.m0_why_desc, t.m0_disclaimer_title, t.m0_disclaimer];
+    } else if (module >= 1 && module <= NUM_LEARN) {
+      texts = [
+        t[`${mk}_title`], t[`${mk}_overview`],
+        ...(t[`${mk}_highlights`] || []),
+        t[`${mk}_position`], // normative modules
+        t[`${mk}_p1`], t[`${mk}_p2`], t[`${mk}_p3`],
+        t[`${mk}_counter`], t[`${mk}_evidence`],
+        t[`${mk}_wrapup`],
+        ...(t[`${mk}_terms`] || []).flatMap(tm => [tm.front, tm.back])
+      ];
+    } else if (module === IDX_LAB) {
+      texts = [t.mlab_title, t.mlab_desc, ...(t.mlab_labs || []).map(l => `${l.title}. ${l.desc || ''}`)];
+    } else if (module === IDX_RES) {
+      texts = [t.mres_title, t.mres_desc];
+    } else if (module === IDX_ANA) {
+      const ta = analytics.quizTotal.reduce((a,b)=>a+b,0);
+      const oa = ta > 0 ? Math.round(analytics.quizCorrect.reduce((a,b)=>a+b,0) / ta * 100) : 0;
+      texts = [t.analytics_title, t.analytics_desc,
+        `${t.analytics_overall_acc}: ${oa}%`];
+      const weak = [];
+      for (let i = 1; i <= NUM_LEARN; i++) {
+        if (analytics.quizTotal[i] > 0) {
+          const a = Math.round(analytics.quizCorrect[i] / analytics.quizTotal[i] * 100);
+          if (a < 75) weak.push({ name: modulesList[i].title, acc: a });
+        }
+      }
+      weak.sort((a,b)=>a.acc-b.acc);
+      if (weak.length) { texts.push(t.analytics_wp_tts_intro); weak.forEach(w => texts.push(t.analytics_wp_tts_module.replace('{name}', w.name).replace('{acc}', w.acc))); }
+      else if (ta > 0) texts.push(t.analytics_wp_tts_allpass);
+    }
+    texts = texts.filter(Boolean);
+    if (!texts.length) return;
+    const utt = new SpeechSynthesisUtterance(texts.join('。 '));
+    utt.rate = 0.95;
+    const voices = speechSynthesis.getVoices();
+    if (lang === 'zh') {
+      const v = voices.find(v => v.lang === 'zh-TW' && v.name.includes('Yating')) || voices.find(v => v.lang === 'zh-TW') || voices.find(v => v.lang.startsWith('zh'));
+      if (v) utt.voice = v; utt.lang = 'zh-TW';
+    } else {
+      const v = voices.find(v => v.lang === 'en-GB' && (v.name.includes('Male') || v.name.includes('Daniel'))) || voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en'));
+      if (v) utt.voice = v; utt.lang = 'en-GB';
+    }
+    utt.onend = () => setTtsState('idle');
+    utt.onerror = () => setTtsState('idle');
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utt);
+    setTtsState('playing');
+  };
+
+  const stopTTS = () => { speechSynthesis.cancel(); setTtsState('idle'); };
+
+  // Render current module
+  const renderModule = () => {
+    if (module === 0) return <ModuleZero t={t} lang={lang} setModule={setModule}/>;
+    if (module >= 1 && module <= 5) return <ModuleLearn moduleKey={`m${module}`} t={t} lang={lang} onCardRead={handleCardRead} onQuizSubmit={handleQuizSubmit}/>;
+    if (module === 6 || module === 7) return <ModuleNormative moduleKey={`m${module}`} t={t} lang={lang} onCardRead={handleCardRead} onQuizSubmit={handleQuizSubmit}/>;
+    if (module === IDX_LAB) return <ModuleLab t={t} lang={lang}/>;
+    if (module === IDX_RES) return <ModuleResources t={t} lang={lang}/>;
+    if (module === IDX_ANA) return <ModuleAnalytics t={t} lang={lang} analytics={analytics} studentInfo={studentInfo} setStudentInfo={setStudentInfo} modulesList={modulesList} setModule={setModule} clearAll={clearAll}/>;
+    return null;
+  };
+
+  return (
+    <div className={`min-h-screen flex flex-col bg-[#f4f4f4] dark:bg-[#121212] selection:bg-[#004030] selection:text-white dark:selection:bg-[#D8C3A5] dark:selection:text-[#004030] ${lang === 'zh' ? 'font-zh' : 'font-sans'}`}>
+      {/* HEADER */}
+      <header className="fixed top-0 left-0 right-0 h-16 bg-[#004030] dark:bg-slate-900 text-white z-50 shadow-lg border-b border-[#D8C3A5]/30">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-1 sm:gap-2">
+            <div className="relative" ref={menuRef}>
+              <button onClick={() => setMenuOpen(!menuOpen)} className="p-2 hover:bg-white/10 rounded-lg" aria-label="Menu">
+                {menuOpen ? <IconX size={20}/> : <IconMenu size={20}/>}
+              </button>
+              {menuOpen && (
+                <div className="absolute top-full left-0 mt-1 w-72 max-w-[calc(100vw-2rem)] max-h-[calc(100vh-5rem)] overflow-y-auto bg-white dark:bg-slate-800 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 z-[100]">
+                  {modulesList.map(m => (
+                    <button key={m.id} onClick={() => { setModule(m.id); setMenuOpen(false); }}
+                      className={`w-full flex items-center gap-3 px-4 py-3 text-sm hover:bg-slate-100 dark:hover:bg-slate-700 ${module === m.id ? 'bg-[#004030]/10 dark:bg-[#D8C3A5]/10 text-[#004030] dark:text-[#D8C3A5] font-bold' : 'text-slate-700 dark:text-slate-200'}`}>
+                      <span className="text-[#004030] dark:text-[#D8C3A5] shrink-0">{m.icon}</span>
+                      <span className="truncate text-left">{m.title}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <button onClick={() => setModule(0)} className="p-2 hover:bg-white/10 rounded-lg" aria-label="Home"><IconHome size={18}/></button>
+            <button onClick={() => window.scrollTo({top:0,behavior:'smooth'})} className="flex items-center gap-2 ml-1">
+              <span className="font-serif font-black text-[#D8C3A5] text-base sm:text-lg tracking-widest">{t.brand}</span>
+              <span className="hidden sm:inline font-serif font-bold text-xs md:text-sm text-white/90 max-w-[40ch] truncate">{t.title}</span>
+            </button>
+          </div>
+          <div className="flex items-center gap-1 sm:gap-2">
+            <button onClick={handleTTS} className="p-2 hover:bg-white/10 rounded-lg" aria-label="TTS toggle">
+              {ttsState === 'playing' ? <IconPause size={18}/> : <IconPlay size={18}/>}
+            </button>
+            {ttsState !== 'idle' && (
+              <button onClick={stopTTS} className="p-2 hover:bg-white/10 rounded-lg" aria-label="TTS stop"><IconSquare size={16}/></button>
+            )}
+            <button onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}
+              className="px-3 py-1.5 text-xs font-bold hover:bg-white/10 rounded-lg border border-white/20">
+              {lang === 'zh' ? 'EN' : '中'}
+            </button>
+            <button onClick={() => setIsDark(!isDark)} className="p-2 hover:bg-white/10 rounded-lg" aria-label="Theme">
+              {isDark ? <IconSun size={18}/> : <IconMoon size={18}/>}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* MAIN with sidebar */}
+      <div className="flex-1 flex pt-16">
+        <aside className="hidden md:block w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto shrink-0">
+          <nav className="p-4 space-y-1">
+            {modulesList.map(m => (
+              <button key={m.id} onClick={() => setModule(m.id)}
+                className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg transition-colors ${module === m.id ? 'bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
+                <span className="shrink-0">{m.icon}</span>
+                <span className="truncate text-left">{m.title}</span>
+              </button>
+            ))}
+          </nav>
+        </aside>
+
+        <main className="flex-1 min-w-0 p-4 sm:p-6 md:p-10">
+          <div className="max-w-4xl mx-auto">
+            {renderModule()}
+
+            {/* Bottom nav */}
+            <div className="mt-12 flex justify-between items-center pt-8 border-t border-slate-300 dark:border-slate-700">
+              <button onClick={() => setModule(Math.max(0, module - 1))} disabled={module === 0}
+                className="px-4 py-2 text-sm text-[#004030] dark:text-[#D8C3A5] font-bold hover:bg-[#004030]/5 dark:hover:bg-[#D8C3A5]/10 rounded-lg disabled:opacity-0">
+                {t.nav_prev}
+              </button>
+              <button onClick={() => setModule(Math.min(TOTAL - 1, module + 1))} disabled={module === TOTAL - 1}
+                className="px-4 py-2 text-sm text-[#004030] dark:text-[#D8C3A5] font-bold hover:bg-[#004030]/5 dark:hover:bg-[#D8C3A5]/10 rounded-lg disabled:opacity-0">
+                {t.nav_next}
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      {/* FOOTER */}
+      <footer className="h-8 bg-[#004030] flex items-center justify-between px-3 sm:px-4 shrink-0 no-print">
+        <span className="text-[#D8C3A5]/60 text-[10px] sm:text-xs truncate">{t.date} · {t.copyright}</span>
+        <span className="text-[#D8C3A5]/60 text-[10px] sm:text-xs flex items-center gap-2 sm:gap-3 shrink-0">
+          <span className="hidden sm:inline">{t.architect_label}&nbsp;<a href={t.architect_url} target="_blank" rel="noopener noreferrer" className="text-[#D8C3A5] hover:text-white underline">{t.architect_name}</a></span>
+          <button onClick={() => window.scrollTo({top:0,behavior:'smooth'})} className="text-[#D8C3A5] hover:text-white font-bold">Top ↑</button>
+        </span>
+      </footer>
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
+
